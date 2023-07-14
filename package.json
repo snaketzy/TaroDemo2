@@ -54,6 +54,7 @@
     "dva-loading": "^3.0.22",
     "dva-model-extend": "0.1.2",
     "lodash": "4.17.15",
+    "msd": "2.3.7",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-redux": "^8.1.1",
