@@ -1,6 +1,6 @@
 const config = {
-  projectName: 'GXJStandardH5',
-  date: '2023-7-14',
+  projectName: 'taro-GXJStandardH5',
+  date: '2023-7-15',
   designWidth: 750,
   deviceRatio: {
     640: 2.34 / 2,

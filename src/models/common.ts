@@ -1,11 +1,10 @@
 import _modelExtend from "dva-model-extend";
-import { VhTools } from "msd";
 import { DvaModel } from "../common/dvatypes";
 
-/**通用model */
 const commonModel = {
     reducers: {
         updateState(state: any, { payload }: any) {
+            debugger
             return {
                 ...state,
                 ...payload,
@@ -26,8 +25,8 @@ const pageModel = {
     state: {
         list: [],
         pagination: {
-            pageSize: VhTools.getInitPagination().pageSize,
-            current: VhTools.getInitPagination().current,
+            pageSize: 25,
+            current: 1,
             total: 0
         },
     },

@@ -1,22 +1,28 @@
+// import { AppState } from "./app";
+// import { ContractCompanyState } from "./contractCompany";
+// import { GroupState } from "./group";
+// import { OnBoardState } from "./onBoard";
+// import { OrginazationState } from "./orginazation";
+// import { EmployeePassState } from "./employeePass";
+// import { EmployeeTransferState } from "./employeeTransfer"
+// import { EmployeeState } from "./employee";
+// import { LeaveOfficeState } from "./leaveOffice";
+// import { SuperAdminState } from "./admin";
+// import { SIEmployeesState } from "./siEmployees";
+// import { SocialInsuranceState } from "./socialInsurance";
+// import { SIProgressState } from "./sipProgress";
+import defaultState, {DefaultState} from "./defaultState";
 
-
-/**加载状态接口 */
 interface LoadingType {
-  global: boolean;
-  models: Record<string, boolean>;
-  effects: Record<string, boolean>;
+    global: boolean;
+    models: Record<string, boolean>;
+    effects: Record<string, boolean>;
 }
 
-/**全应用 状态接口 */
 export interface ApplicationState {
-  /**加载状态 */
-  loading: LoadingType;
+    /**加载状态 */
+    loading: LoadingType;
+    defaultState: DefaultState;
 }
 
-const context = require.context("./", false, /\.ts$/);
-
-/**根model文件 */
-export default context
-    .keys()
-    .filter((item: string) => ["./index.ts", "./common.ts"].indexOf(item) < 0)
-    .map((key: any) => context(key))
+export default [defaultState]
