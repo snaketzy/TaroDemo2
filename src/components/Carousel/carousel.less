@@ -1,0 +1,61 @@
+ul {
+  list-style: none;
+}
+
+.previewPic {
+  width: 100%;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.previewPic p {
+  width: 100%;
+  text-align: center;
+  font-size: 30px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.carousel .allPic {
+  position: absolute;
+  height: 100%;
+  transition: 0.3s;
+  display: flex;
+}
+
+.carousel .allPic .onePic {
+  height: 100%;
+}
+
+.carousel .allPic .onePic img {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel .arrow {
+  position: absolute;
+  width: 50px;
+  background: transparent;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #faad14;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.carousel .arrowLeft {
+  left: 0;
+}
+.carousel .arrowRight {
+  right: 0;
+}

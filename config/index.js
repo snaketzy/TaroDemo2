@@ -61,6 +61,13 @@ const config = {
           namingPattern: 'module', // 转换模式，取值为 global/module
           generateScopedName: '[name]__[local]___[hash:base64:5]'
         }
+      },
+      // 根据工薪记源代码设置根fontsize
+      pxtransform: {
+        enable: true,
+        config: {
+          maxRootSize: 60 // 默认为40，需修改
+        }
       }
     },
     /**
@@ -71,7 +78,8 @@ const config = {
       mode: "hash",
       customRoutes: {
         // "页面路径": "自定义路由"
-        '/pages/default/index': '/index'
+        '/pages/default/index': '/index',
+        '/pages/privacy/PrivacyAgree': '/privacyagree'
       },
     },
     // 经过这一配置之后，代码中引入的处于 `node_modules/taro-ui/` 路径下的样式文件均会经过 postcss 的编译处理。

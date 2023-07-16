@@ -1,0 +1,163 @@
+.container{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background:rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container.prevPic {
+    background: #333;
+    z-index: 9999;
+}
+
+.container.prevPic .w100 {
+    width: 100%;
+}
+
+.container .alertInfoWrap{
+    width:5.4rem;
+    min-height: 2.8rem;
+    background-color: #fff;
+    border-radius: 0.1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container .alertInfoWrap .content{
+    width:5.4rem;
+    min-height: 1.96rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container .alertInfoWrap .content .contentText{
+    width:4.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:#333;
+    font-size: 0.32rem;
+    line-height: 0.4rem;
+    padding: 0.4rem 0;
+}
+
+.container .alertInfoWrap .btns {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 0.82rem;
+    border-top: 0.02rem solid #eee;
+}
+
+.container  .btns .itemBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex:1;
+    height: 100%;
+    font-size: 0.32rem;
+}
+
+.container  .btns  .fontStyle{
+    color: #0082FF;
+}
+
+.container  .btns .itemBtn:nth-child(2){
+    border-left: 0.02rem solid #eee;
+}
+
+.container .alertInfoWrap.expand {
+    width: 6.1rem;
+}
+
+.container .alertInfoWrap.expand .title {
+    text-align: center;
+    font-size: 0.36rem;
+    font-weight: bold;
+    padding-top: 0.6rem;
+}
+
+.container .alertInfoWrap.expand .contentText {
+    width: auto;
+    font-size: 0.28rem;
+    color: #666;
+    padding-left: 0.14rem;
+}
+
+.container .alertInfoWrap.expand .btnCol button,
+.container .alertInfoWrap.expand .btnRow button {
+	width: 4.4rem;
+	height: 0.8rem;
+	margin: 0 auto;
+	background: #43A3FF;
+	border-radius: 0.08rem;
+	color: #fff;
+	font-size: 0.36rem;
+	outline: none;
+	border: none;
+}
+
+.container .alertInfoWrap.expand .btnCol p {
+	text-align: center;
+	color: #999;
+	font-size: 0.32rem;
+	margin: 0.24rem 0 0.48rem 0;
+}
+
+.container .alertInfoWrap.expand .btnRow {
+	display: flex;
+	width: 100%;
+	padding: 0.4rem 0.3rem;
+	justify-content: space-between;
+}
+
+.container .alertInfoWrap.expand .btnRow button {
+	width: 47%;
+}
+
+.container .alertInfoWrap.expand .btnRow button:first-child {
+	background: #fff;
+	border: solid 0.02rem #0082FF;
+	color: #0082FF;
+}
+
+.container .alertInfoWrap.expand.form .contentText {
+	width: 100%;
+    padding: 0;
+    position: relative;
+}
+
+.container .alertInfoWrap.expand.form .contentText div {
+	width: 100%;
+	padding-top: 0.4rem;
+}
+.container .alertInfoWrap.expand.form .contentText textarea {
+	width: 100%;
+	height: 3.2rem;
+	border-radius: 0.08rem;
+	background: #f0f0f0;
+	resize: none;
+	outline: none;
+	border: none;
+	padding: 0.3rem;
+	font-size: 0.32rem;
+}
+
+textarea::-webkit-input-placeholder {
+	color: #ccc;
+}
+textarea:-moz-placeholder {
+	color: #ccc;
+}
+textarea:-ms-input-placeholder {
+	color: #ccc;
+}

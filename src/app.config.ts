@@ -1,6 +1,7 @@
 export default defineAppConfig({
   pages: [
-    'pages/default/index'
+    'pages/default/index',
+    'pages/privacy/PrivacyAgree'
   ],
   window: {
     backgroundTextStyle: 'light',
