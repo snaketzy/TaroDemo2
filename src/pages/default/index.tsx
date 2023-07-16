@@ -1,5 +1,7 @@
 import { Component, PropsWithChildren } from 'react'
 import { View, Button, Text } from '@tarojs/components'
+import { AtButton } from 'taro-ui';
+// import "taro-ui/dist/style/components/button.scss" // 按需引入
 import './index.less'
 import { connect } from "react-redux";
 import { ApplicationState } from 'src/models';
@@ -38,6 +40,7 @@ export default class Index extends Component<PropsWithChildren> {
   render () {
     return (
       <View className='index'>
+        <AtButton type='primary' circle = { true }>认证</AtButton>
         <Button type='primary' onClick={ this.updateText }>改变text</Button>
         <View><Text>{ this.props.defaultState.text }</Text></View>
       </View>

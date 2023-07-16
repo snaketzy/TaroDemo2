@@ -3,6 +3,8 @@ import { Provider } from 'react-redux';
 import dva from './utils/dva';
 import models from './models';
 
+import "taro-ui/dist/style/index.scss"; // 载入全部taro ui的style
+
 /**原redux模板自带 */
 // import configStore from './store'
 
