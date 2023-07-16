@@ -40,8 +40,8 @@ export default class Index extends Component<PropsWithChildren> {
   render () {
     return (
       <View className='index'>
-        <AtButton type='primary' circle = { true }>认证</AtButton>
-        <Button type='primary' onClick={ this.updateText }>改变text</Button>
+        <AtButton type='primary' circle = { true } onClick={ this.updateText }>认证</AtButton>
+        <Button type='primary'>改变text</Button>
         <View><Text>{ this.props.defaultState.text }</Text></View>
       </View>
     )

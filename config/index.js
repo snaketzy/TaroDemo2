@@ -62,7 +62,20 @@ const config = {
           generateScopedName: '[name]__[local]___[hash:base64:5]'
         }
       }
-    }
+    },
+    /**
+     * 路由模式配置
+     * https://taro-docs.jd.com/docs/config-detail#h5routermode
+     */
+    router: {
+      mode: "hash",
+      customRoutes: {
+        // "页面路径": "自定义路由"
+        '/pages/default/index': '/index'
+      },
+    },
+    // 经过这一配置之后，代码中引入的处于 `node_modules/taro-ui/` 路径下的样式文件均会经过 postcss 的编译处理。
+    esnextModules: ['taro-ui']
   }
 }
 
