@@ -78,8 +78,9 @@ const config = {
       mode: "hash",
       customRoutes: {
         // "页面路径": "自定义路由"
-        '/pages/main/index': '/index',
-        '/pages/privacy/PrivacyAgree': '/privacyagree'
+        '/pages/main/Index': '/index',
+        '/pages/privacy/PrivacyAgree': '/privacyagree',
+        'pages/privacy/RegisterProtocol': '/registerprotocol'
       },
     },
     // 经过这一配置之后，代码中引入的处于 `node_modules/taro-ui/` 路径下的样式文件均会经过 postcss 的编译处理。

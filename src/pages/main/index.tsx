@@ -6,6 +6,7 @@ import './index.less'
 import { connect } from "react-redux";
 import { ApplicationState } from 'src/models';
 
+
 @connect(({ defaultState }: ApplicationState) => {
   return ({
     defaultState

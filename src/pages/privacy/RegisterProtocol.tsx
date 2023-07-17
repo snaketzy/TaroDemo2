@@ -1,6 +1,6 @@
 import React, { Component, PropsWithChildren  } from 'react';
 import Head from '../../components/Header'
-import style from './RegisterProtocol.less';
+import './RegisterProtocol.less';
 
 
 export default class RegisterProtocol extends Component<PropsWithChildren > {
@@ -12,24 +12,24 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
         return (
             <div>
                 <Head title='用户注册协议' parent={this} isHideBack={false} />
-                <div className={style.container}>
-                    <div className={style.title}>用户注册协议</div>
-                    <div className={style.describe}>本协议是您（以下简称“用户”）与【工薪记】网站（以下简称“本站”，网址：【www.gongxinji.com】）所有者及其关联公司（以下简称为“【微知】”）之间就本站服务相关事宜所订立的契约，请用户仔细阅读本注册协议，在点击“同意”按钮后，本协议即构成对双方有约束力的法律文件。</div>
-                    <div className={style.title}>第1条 本站服务条款的确认和接纳</div>
-                    <div className={style.describe}>
+                <div className="container">
+                    <div className="title">用户注册协议</div>
+                    <div className="describe">本协议是您（以下简称“用户”）与【工薪记】网站（以下简称“本站”，网址：【www.gongxinji.com】）所有者及其关联公司（以下简称为“【微知】”）之间就本站服务相关事宜所订立的契约，请用户仔细阅读本注册协议，在点击“同意”按钮后，本协议即构成对双方有约束力的法律文件。</div>
+                    <div className="title">第1条 本站服务条款的确认和接纳</div>
+                    <div className="describe">
                         1.1 本站的各项电子服务的所有权和运作权归微知所有。用户同意所有注册协议条款并完成注册程序，才能成为本站的正式用户。用户确认：本协议条款是处理双方权利义务的契约，始终有效，法律另有强制性规定或双方另有特别约定的，依其规定。<br />
                     1.2 用户点击同意本协议的，即视为用户确认自己具有享受本站服务、下单购物等相应的权利能力和行为能力，能够独立承担法律责任。<br />
                     1.3 如果用户在18周岁以下，用户只能在父母或监护人的监护、参与下才能使用本站。<br />
                     1.4 微知保留在中华人民共和国法律允许的范围内独自决定拒绝服务、关闭用户账户、清除或编辑内容或取消订单的权利。</div>
-                    <div className={style.title}>第2条 本站服务</div>
-                    <div className={style.describe}>
+                    <div className="title">第2条 本站服务</div>
+                    <div className="describe">
                         2.1 微知通过互联网依法为用户提供互联网信息等服务，用户在完全同意本协议及本站规定的情况下，方有权使用本站的相关服务。<br />
                     2.2 用户必须自行准备如下设备和承担如下开支：<br />
                     （1）上网设备，包括并不限于电脑或者其他上网终端、调制解调器及其他必备的上网装置；<br />
                     （2）上网开支，包括并不限于网络接入费、上网设备租用费、手机流量费等。
                     </div>
-                    <div className={style.title}>第3条 用户信息</div>
-                    <div className={style.describe}>
+                    <div className="title">第3条 用户信息</div>
+                    <div className="describe">
                         3.1 用户应自行诚信向本站提供注册资料，用户同意其提供的注册资料真实、准确、完整、合法有效，用户注册资料如有变动的，应及时更新其注册资料。如果用户提供的注册资料不合法、不真实、不准确、不详尽的，用户需承担因此引起的相应责任及后果，并且微知保留终止用户使用微知各项服务的权利。<br />
                     3.2 用户在本站进行注册、浏览、签约、接任务、支付、提现等活动时，涉及用户真实姓名/名称、通信地址、联系电话、电子邮箱等隐私信息的，用户同意授权本站使用，授权范围包括但不限于：<br />
                     （1）授权本站向本站合作的其他机构提供用户个人信息（包括但不限于姓名、身份证号、银行卡号、联系方式等）；<br />
@@ -40,8 +40,8 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
                     3.5 用户不得将在本站注册后获得的账户借给他人使用，否则用户应承担由此产生的全部责任，并与实际使用人承担连带责任。<br />
                     3.6 用户同意，微知有权使用用户的注册信息、用户名、密码等信息，登录进入用户的注册账户，进行证据保全，包括但不限于公证、见证等。<br />
                     </div>
-                    <div className={style.title}>第4条 用户依法言行义务</div>
-                    <div className={style.describe}>
+                    <div className="title">第4条 用户依法言行义务</div>
+                    <div className="describe">
                         4.1 本协议依据国家相关法律法规规章制定，用户同意严格遵守以下义务：<br />
                     （1）不得传输或发表：煽动抗拒、破坏宪法和法律、行政法规实施的言论，煽动颠覆国家政权，推翻社会主义制度的言论，煽动分裂国家、破坏国家统一的的言论，煽动民族仇恨、民族歧视、破坏民族团结的言论；<br />
                     （2）从中国大陆向境外传输资料信息时必须符合中国有关法规；<br />
@@ -56,18 +56,18 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
                     4.3 本站保有删除站内各类不符合法律政策或不真实的信息内容而无须通知用户的权利。<br />
                     4.4 若用户未遵守以上规定的，本站有权作出独立判断并采取暂停或关闭用户帐号等措施。用户须对自己在网上的言论和行为承担法律责任。<br />
                     </div>
-                    <div className={style.title}>第5条 任务信息</div>
-                    <div className={style.describe}>
+                    <div className="title">第5条 任务信息</div>
+                    <div className="describe">
                         5.1 本站上的任务时间、地点、要求、对应的需求方、相应经营收入等任务信息根据需求方的要求随时更新及发生变动，本站对此不作特别通知。<br />
                     5.2 本站将努力保证用户浏览任务时信息的准确性，但因本站任务信息数量极其庞大，且受到互联网技术因素等客观情况影响，不排除本站的信息存在一定的滞后性或差错。对此情形，用户知悉并理解。
                 </div>
-                    <div className={style.title}>第6条 接任务</div>
-                    <div className={style.describe}>
+                    <div className="title">第6条 接任务</div>
+                    <div className="describe">
                         6.1 用户接任务时，须仔细确认所接任务的时间、地点、要求、对应的需求方、相应经营收入等信息。用户知悉并同意，接任务前须根据本站的提示完成相应需求方的任务要求，包括但不限于：实名认证、缴纳押金、购买会员保障服务、电子签约等，且执行任务人必须是用户本人，否则因此产生的一切不利后果由用户本人与执行任务人承担连带责任。<br />
                     6.2用户可以随时登录用户在本站注册的账户，查询用户的任务及收入状态。
                 </div>
-                    <div className={style.title}>第7条 费用</div>
-                    <div className={style.describe}>
+                    <div className="title">第7条 费用</div>
+                    <div className="describe">
                         7.1 会员保障服务费<br />
                     7.1.1 本站提供的会员保障服务包括但不限于：<br />
                     （1）工作保障：保障会员用户在接单24小时之内，任务不会取消；<br />
@@ -82,8 +82,8 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
                     7.2.2 本站向用户收取押金及押金的数额是根据需求方的要求，用户下载并注册平台无缴纳押金的要求。当用户在接任务时，若本站提示用户需要补缴或缴纳押金的，则用户可能未缴纳或缴纳的押金数额不足需求方的要求。用户须完成缴纳及补缴后，才可接该需求方发布的任务。<br />
                     7.2.3 用户在本站提交押金退回申请的，除非存在未结算费用，包括但不限于：账户余额不足以支付会员保障服务费，押金将尽快退回至用户缴纳押金的账户中。
                 </div>
-                    <div className={style.title}>第8条 所有权及知识产权条款</div>
-                    <div className={style.describe}>
+                    <div className="title">第8条 所有权及知识产权条款</div>
+                    <div className="describe">
                         8.1 用户一旦接受本协议，即表明该用户主动将其在任何时间段在本站发表的任何形式的信息内容（包括但不限于客户评价、客户咨询、各类话题文章等信息内容）的财产性权利等任何可转让的权利，如著作权财产权（包括并不限于：复制权、发行权、出租权、展览权、表演权、放映权、广播权、信息网络传播权、摄制权、改编权、翻译权、汇编权以及应当由著作权人享有的其他可转让权利），全部独家且不可撤销地转让给微知所有，用户同意微知有权就任何主体侵权而单独提起诉讼。<br />
                     8.2 本协议已经构成《中华人民共和国著作权法》第二十五条及相关法律规定的著作财产权等权利转让书面协议，其效力及于用户在本站发布的任何受著作权法保护的作品内容，无论该等内容形成于本协议订立前还是本协议订立后。<br />
                     8.3 用户同意并已充分了解本协议的条款，承诺对在本站上发布的信息予以保密，并不以任何形式发布或授权其它主体以任何方式使用（包括但不限于在各类网站、媒体上使用）。<br />
@@ -91,24 +91,24 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
                     8.5 除法律另有强制性规定外，未经微知明确的特别书面许可,任何单位或个人不得以任何方式非法地全部或部分复制、转载、引用、链接、抓取或以其他方式使用本站的信息内容，否则，微知有权追究其法律责任。<br />
                     8.6 本站所刊登的资料信息（诸如文字、图表、标识、按钮图标、图像、声音文件片段、数字下载、数据编辑和软件），均是微知或其内容提供者的财产，受中国和国际版权法的保护。本站上所有内容的汇编是微知的排他财产，受中国和国际版权法的保护。本站上所有软件都是微知或其关联公司或其软件供应商的财产，受中国和国际版权法的保护。
                      </div>
-                    <div className={style.title}>
+                    <div className="title">
                         第9条 责任限制及不承诺担保</div>
-                    <div className={style.describe}>
+                    <div className="describe">
                         9.1 除另有明确的书面说明,本站及其所包含的或以其它方式通过本站提供给用户的全部信息、内容、材料、产品（包括软件）和服务，均是按现状及现有的基础上提供的。<br />
                     9.2 除非另有明确的书面说明,微知不对本站的运营及其包含在本网站上的信息、内容、材料、产品（包括软件）或服务作任何形式的、明示或默示的声明或担保（根据中华人民共和国法律另有规定的以外）。<br />
                     9.3 微知不担保本站所包含的或以其它方式通过本站提供给用户的全部信息、内容、材料、产品（包括软件）和服务、其服务器或从本站发出的电子信件、信息没有病毒或其他有害成分。<br />
                     9.4 如因不可抗力或其它本站无法控制的原因使本站销售系统崩溃或无法正常使用导致网上交易无法完成或丢失有关的信息、记录等，
                   </div>
-                    <div className={style.title}>第10条 协议更新及用户关注义务</div>
-                    <div className={style.describe}>
+                    <div className="title">第10条 协议更新及用户关注义务</div>
+                    <div className="describe">
                         10.1 根据国家法律法规变化及网站运营需要，微知有权对本协议条款不时地进行修改，修改后的协议一旦被张贴在本站上即生效，并代替原来的协议。用户可随时登录查阅最新协议；用户有义务不时关注并阅读最新版的协议及网站公告。如用户不同意更新后的协议，可以且应立即停止接受微知网站依据本协议提供的服务；如用户继续使用本网站提供的服务的，即视为同意更新后的协议。微知建议用户在使用本站之前阅读本协议及本站的公告。如果本协议中任何一条被视为废止、无效或因任何理由不可执行，该条应视为可分的且并不影响任何其余条款的有效性和可执行性。
                 </div>
-                    <div className={style.title}>第11条 法律管辖和适用</div>
-                    <div className={style.describe}>
+                    <div className="title">第11条 法律管辖和适用</div>
+                    <div className="describe">
                         11.1 本协议的订立、执行和解释及争议的解决均应适用在中华人民共和国大陆地区适用之有效法律（但不包括其冲突法规则）。 如发生本协议与适用之法律相抵触时，则这些条款将完全按法律规定重新解释，而其它有效条款继续有效。如缔约方就本协议内容或其执行发生任何争议，双方应尽力友好协商解决；协商不成时，任何一方均可向微知经营地的人民法院提起诉讼。
                 </div>
-                    <div className={style.title}>第12条 其他</div>
-                    <div className={style.describe}>
+                    <div className="title">第12条 其他</div>
+                    <div className="describe">
                         12.1 微知网站所有者是指在政府部门依法许可或备案的微知网站经营主体。<br />
                     12.2 微知尊重用户和消费者的合法权利，本协议及本网站上发布的各类规则、声明等其他内容，均是为了更好的、更加便利的为用户和消费者提供服务。本站欢迎用户和社会各界提出意见和建议，微知将虚心接受并适时修改本协议及本站上的各类规则。<br />
                     12.3 本协议内容中以黑体、加粗、下划线、斜体等方式显著标识的条款，请用户着重阅读。<br />

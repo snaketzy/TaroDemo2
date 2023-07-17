@@ -2,8 +2,6 @@ import React, { Component, PropsWithChildren } from 'react';
 import Head from '../../components/Header'
 import './PrivacyAgree.less';
 
-
-
 export default class PrivacyAgree extends Component<PropsWithChildren> {
 
     render() {
