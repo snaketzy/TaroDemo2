@@ -2,7 +2,7 @@ import React from 'react';
 import style from './forgetpwdwithcard.less';
 import BaseComponent from '../../router/basePage'
 import { Images } from '../../utils/images';
-import { bankCardNoWithFour, usernameSecret } from '../../utils/commonUtil'
+import { bankCardNoWithFour, usernameSecret } from '../../utils/tools'
 import { isMobile, isIdCard } from '../../utils/regexValid'
 import Toast from '../../components/Toast'
 import AppGlobal from '../../router/appGlobal';

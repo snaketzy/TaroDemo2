@@ -5,7 +5,7 @@ import Timeline from './timeline'
 import { Images } from '../../utils/images';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
-import { getUrlParam ,getUrlHash} from '../../utils/commonUtil'
+import { getUrlParam ,getUrlHash} from '../../utils/tools'
 
 class AssociatedTasksList extends Component {
   scrollObj = {}; 

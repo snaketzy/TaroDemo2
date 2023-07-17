@@ -3,7 +3,7 @@ import Header from '../../components/Header';
 import style from './detail.less';
 import { Images } from '../../utils/images';
 import Api from '../../Api/api';
-import { getUrlAllParam } from '../../utils/commonUtil';
+import { getUrlAllParam } from '../../utils/tools';
 import Toast from '../../components/Toast'
 
 class TaskDetail extends React.Component {

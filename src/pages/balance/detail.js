@@ -3,7 +3,7 @@ import Header from '../../components/Header';
 import style from './detail.less';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
-import { getUrlAllParam } from '../../utils/commonUtil';
+import { getUrlAllParam } from '../../utils/tools';
 
 class SalaryDetail extends Component {
 

@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import style from './incomedetails.less';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
-import { getUrlParam, getUrlHash,changeTwoDecimal_f} from '../../utils/commonUtil'
+import { getUrlParam, getUrlHash,changeTwoDecimal_f} from '../../utils/tools'
 import Header from '../../components/Header';
 
 class IncomeDetails extends Component{

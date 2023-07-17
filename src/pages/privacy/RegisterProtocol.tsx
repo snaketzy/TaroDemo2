@@ -2,7 +2,7 @@ import React, { Component, PropsWithChildren  } from 'react';
 import Head from '../../components/Header'
 import './RegisterProtocol.less';
 
-
+/**注册协议 */
 export default class RegisterProtocol extends Component<PropsWithChildren > {
 
     componentDidMount() {

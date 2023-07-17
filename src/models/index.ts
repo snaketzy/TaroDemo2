@@ -11,7 +11,9 @@
 // import { SIEmployeesState } from "./siEmployees";
 // import { SocialInsuranceState } from "./socialInsurance";
 // import { SIProgressState } from "./sipProgress";
-import defaultState, {DefaultState} from "./defaultState";
+import appState, {AppState} from "./appState";
+import indexState, {IndexState} from "./indexState";
+import mainState, {MainState} from "./mainState";
 
 interface LoadingType {
     global: boolean;
@@ -22,7 +24,16 @@ interface LoadingType {
 export interface ApplicationState {
     /**加载状态 */
     loading: LoadingType;
-    defaultState: DefaultState;
+    /**全局数据管理 */
+    appState: AppState;
+    /**测试模块 */
+    indexState: IndexState;
+    /**工薪记首页模块 */
+    mainState: MainState;
 }
 
-export default [defaultState]
+export default [
+    appState,
+    indexState,
+    mainState
+]

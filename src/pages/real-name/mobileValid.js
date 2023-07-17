@@ -4,7 +4,7 @@ import { Images } from '../../utils/images';
 import Head from '../../components/Header'
 import Toast from '../../components/Toast'
 import Api from '../../Api/api';
-import { getUrlHash, getUrlAllParam, mobileSecret } from '../../utils/commonUtil';
+import { getUrlHash, getUrlAllParam, mobileSecret } from '../../utils/tools';
 import { isMobile } from '../../utils/regexValid'
 
 let setTimeoutFun;

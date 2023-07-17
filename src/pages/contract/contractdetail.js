@@ -3,7 +3,7 @@ import style from './contractdetail.less';
 import Header from '../../components/Header';
 import Toast from '../../components/Toast';
 import Api from '../../Api/api';
-import { getUrlAllParam, ScalarHeight } from '../../utils/commonUtil';
+import { getUrlAllParam, ScalarHeight } from '../../utils/tools';
 import { SIGN_SUCCESS_PAGE } from "../../utils/constant";
 
 export default class ContractDetail extends Component {

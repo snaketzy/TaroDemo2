@@ -3,7 +3,7 @@ import style from './settingpwd.less';
 import Api from '../../Api/api';
 import BaseComponent from '../../router/basePage'
 import { isMobile } from '../../utils/regexValid'
-import {getUrlHash, mobileSecret, getUrlAllParam } from '../../utils/commonUtil'
+import {getUrlHash, mobileSecret, getUrlAllParam } from '../../utils/tools'
 import Toast from '../../components/Toast'
 import { Images } from '../../utils/images';
 

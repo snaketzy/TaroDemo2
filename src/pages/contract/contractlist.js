@@ -3,7 +3,7 @@ import style from './contractlist.less';
 import Header from '../../components/Header';
 import Toast from '../../components/Toast';
 import Api from '../../Api/api';
-import { getUrlHash, getUrlAllParam } from '../../utils/commonUtil';
+import { getUrlHash, getUrlAllParam } from '../../utils/tools';
 import { Images } from '../../utils/images';
 
 class ContractStateList extends Component {

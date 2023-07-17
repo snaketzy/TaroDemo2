@@ -1,10 +1,9 @@
 import { Component, PropsWithChildren } from 'react'
 import { Provider } from 'react-redux';
 import dva from './utils/dva';
+import { getUrlHash, getUrlAllParam } from './utils/tools';
 import models from './models';
-
 import "taro-ui/dist/style/index.scss"; // 载入全部taro ui的style
-
 /**原redux模板自带 */
 // import configStore from './store'
 
@@ -21,8 +20,19 @@ const dvaApp = dva.createApp({
 const store = dvaApp.getStore();
 console.log(store.getState())
 
+/**入口模块 */
 class App extends Component<PropsWithChildren> {
-  componentDidMount () {}
+  constructor(props) {
+    super(props);
+    
+  }
+  componentDidMount () {
+    /** 对鉴权信息做全局缓存 */
+    if(getUrlHash() && getUrlHash().includes("openId") && getUrlHash().includes("clientId")) {
+      localStorage.setItem('openId', getUrlAllParam()!.openId);
+      localStorage.setItem('clientId', getUrlAllParam()!.clientId);
+    }
+  }
 
   componentDidShow () {}
 

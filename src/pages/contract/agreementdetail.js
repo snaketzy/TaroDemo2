@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import style from './agreementdetail.less';
 import Header from '../../components/Header';
-import { getUrlAllParam } from '../../utils/commonUtil';
+import { getUrlAllParam } from '../../utils/tools';
 
 export default class AgreementDetail extends Component {
 

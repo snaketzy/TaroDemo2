@@ -4,7 +4,7 @@ import style from './index.less';
 import Head from '../../components/Header'
 import Toast from '../../components/Toast'
 import Api from '../../Api/api';
-import { getUrlHash, getUrlParam } from '../../utils/commonUtil';
+import { getUrlHash, getUrlParam } from '../../utils/tools';
 import { Images } from '../../utils/images';
 
 var bottomBtnHeight = (document.documentElement.clientHeight || document.body.clientHeight) - 90

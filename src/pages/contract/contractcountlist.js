@@ -4,7 +4,7 @@ import style from './contractcountlist.less';
 import Header from '../../components/Header';
 import Toast from '../../components/Toast';
 import Api from '../../Api/api';
-import { getUrlHash } from '../../utils/commonUtil';
+import { getUrlHash } from '../../utils/tools';
 import { Images } from '../../utils/images';
 
 class ContractCountList extends Component {

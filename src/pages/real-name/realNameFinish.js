@@ -2,7 +2,7 @@ import React from 'react';
 import style from './realNameFinish.less';
 import { Images } from '../../utils/images';
 import Head from '../../components/Header'
-import {usercardSecret,usernameSecret,getUrlAllParam} from '../../utils/commonUtil'
+import {usercardSecret,usernameSecret,getUrlAllParam} from '../../utils/tools'
 export default class RealNameFinish extends React.Component {
     constructor(props, context) {
         super(props, context);

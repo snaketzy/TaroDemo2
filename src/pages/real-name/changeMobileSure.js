@@ -1,6 +1,6 @@
 import React from 'react';
 import style from './changeMobileSure.less';
-import { getUrlHash, mobileSecret, getUrlAllParam } from '../../utils/commonUtil'
+import { getUrlHash, mobileSecret, getUrlAllParam } from '../../utils/tools'
 import Head from '../../components/Header'
 import StepProcessNew from '../../components/Step/stepNew'
 import Toast from '../../components/Toast'

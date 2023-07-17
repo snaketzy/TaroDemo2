@@ -5,7 +5,7 @@ import { Images } from '../../utils/images';
 import axios from 'axios';
 import Header from '../../components/Header'
 import Toast from '../../components/Toast'
-import { getUrlHash, getUrlParam, usernameSecret } from '../../utils/commonUtil';
+import { getUrlHash, getUrlParam, usernameSecret } from '../../utils/tools';
 import { HttpUrl } from '../../Api/http';
 import Api from '../../Api/api';
 

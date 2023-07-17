@@ -8,12 +8,11 @@ interface OptionType {
   data: any;
 }
 
-const request_data = {
-  platform: 'wap',
-  rent_mode: 2,
-};
 
-export default (options: OptionType) => {
+export default (options: OptionType, callback: any) => {
+  let openId = localStorage.getItem('openId');
+  let clientId = localStorage.getItem('clientId');
+
   if (!noConsole) {
     console.log(
       `${new Date().toLocaleString()}【 M=${options.url} 】P=${JSON.stringify(
@@ -21,14 +20,19 @@ export default (options: OptionType) => {
       )}`
     );
   }
+
+
   return Taro.request({
     url: baseUrl + options.url,
     data: {
-      ...request_data,
       ...options.data,
+      clientId,
+      openId
     },
     header: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
+      "Authorization": openId,
+
     },
     method: options.method.toUpperCase(),
   }).then(res => {
@@ -40,14 +44,16 @@ export default (options: OptionType) => {
           res.data
         );
       }
-      if (data.status !== 'ok') {
+      if (data.result !== 0) {
         Taro.showToast({
-          title: `${res.data.error.message}~` || res.data.error.code,
+          title: `${data.detail}~`,
           icon: 'none',
           mask: true,
         });
+        return;
       }
-      return data;
+      // return data;
+      callback.success(data)
     } else {
       throw new Error(`网络请求错误，状态码${statusCode}`);
     }

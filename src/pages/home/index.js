@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import style from './index.less';
 import { hot } from 'react-hot-loader';
 import Alert from '../../components/Alert';
-import { TestAccount } from '../../utils/commonUtil';
+import { TestAccount } from '../../utils/tools';
 
 class Home extends Component {
   state = {

@@ -3,7 +3,7 @@ import style from './settingpwdinput.less';
 import Api from '../../Api/paypwdApi';
 import BaseComponent from '../../router/basePage'
 import Toast from '../../components/Toast'
-import { getUrlAllParam } from '../../utils/commonUtil'
+import { getUrlAllParam } from '../../utils/tools'
 
 export default class SettingPwdInput extends BaseComponent {
     constructor(props, context) {

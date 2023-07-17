@@ -4,7 +4,7 @@ import style from './index.less';
 import Header from '../../components/Header';
 import Toast from '../../components/Toast';
 import Api from '../../Api/api';
-import { getUrlHash, getUrlAllParam, ScalarHeight } from '../../utils/commonUtil';
+import { getUrlHash, getUrlAllParam, ScalarHeight } from '../../utils/tools';
 import { SIGN_SUCCESS_PAGE } from "../../utils/constant";
 
 export default class Contract extends Component {

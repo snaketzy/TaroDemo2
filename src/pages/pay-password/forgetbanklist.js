@@ -2,7 +2,7 @@ import React from 'react';
 import style from './forgetbanklist.less';
 import BaseComponent from '../../router/basePage'
 import { Images } from '../../utils/images';
-import { bankCardNoWithFour } from '../../utils/commonUtil'
+import { bankCardNoWithFour } from '../../utils/tools'
 import Api from '../../Api/api';
 import Toast from '../../components/Toast'
 

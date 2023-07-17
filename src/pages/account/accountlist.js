@@ -4,7 +4,7 @@ import style from './accountlist.less';
 import Header from '../../components/Header';
 import { Images } from '../../utils/images';
 import DatePicker from 'react-mobile-datepicker';
-import { formatDate , getUrlHash ,getUrlParam} from '../../utils/commonUtil';
+import { formatDate , getUrlHash ,getUrlParam} from '../../utils/tools';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
 

@@ -6,7 +6,7 @@ import { Images } from '../../utils/images';
 import DatePicker from 'react-mobile-datepicker';
 import Toast from '../../components/Toast'
 import Api from '../../Api/api';
-import { getUrlHash,getUrlAllParam } from '../../utils/commonUtil';
+import { getUrlHash,getUrlAllParam } from '../../utils/tools';
 let canFetch = true;
 
 export default class TaskList extends Component {

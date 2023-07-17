@@ -5,7 +5,7 @@ import BaseComponent from '../../router/basePage'
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
 import Alert from '../../components/Alert';
-import { getUrlAllParam, getUrlHash } from '../../utils/commonUtil';
+import { getUrlAllParam, getUrlHash } from '../../utils/tools';
 import { Images } from '../../utils/images';
 import AppGlobal from '../../router/appGlobal';
 

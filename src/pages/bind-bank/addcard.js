@@ -7,7 +7,7 @@ import StepProcess from '../../components/Step';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
 import { isMobile } from '../../utils/regexValid';
-import { getUrlHash,getUrlParam, usernameSecret, usercardSecret } from '../../utils/commonUtil';
+import { getUrlHash,getUrlParam, usernameSecret, usercardSecret } from '../../utils/tools';
 
 let setTimeoutFun;
 

@@ -3,7 +3,7 @@ import style from './tasktaxationdetail.less';
 import Header from '../../components/Header';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
-import { getUrlParam} from '../../utils/commonUtil'
+import { getUrlParam} from '../../utils/tools'
 
 class  TaskTaxationDetail extends Component {
     state = {

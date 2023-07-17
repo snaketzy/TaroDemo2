@@ -4,7 +4,7 @@ import style from './index.less';
 import { Images } from '../../utils/images';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast'
-import { getUrlHash } from '../../utils/commonUtil';
+import { getUrlHash } from '../../utils/tools';
 let canFetch = true;
 class SalaryList extends Component {
 

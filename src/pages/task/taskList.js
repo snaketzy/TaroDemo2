@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import { Images } from '../../utils/images';
-import { getUrlAllParam, getUrlHash } from '../../utils/commonUtil';
+import { getUrlAllParam, getUrlHash } from '../../utils/tools';
 import { SIGN_SUCCESS_PAGE } from "../../utils/constant";
 import Api from "../../Api/api";
 import Toast from "../../components/Toast";

@@ -7,7 +7,7 @@ import Alert from '../../components/Alert';
 import { Images } from '../../utils/images';
 import Api from '../../Api/api';
 import Toast from '../../components/Toast';
-import { getUrlHash } from '../../utils/commonUtil';
+import { getUrlHash } from '../../utils/tools';
 import StepProcess from '../../components/Step';
 
 export default class OperateComplete extends Component {

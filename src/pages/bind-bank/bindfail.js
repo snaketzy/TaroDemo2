@@ -2,7 +2,7 @@ import React, {Component} from 'react';
 import style from './bindfail.less';
 import Header from '../../components/Header';
 import {Images} from '../../utils/images';
-import {getUrlAllParam} from "../../utils/commonUtil";
+import {getUrlAllParam} from "../../utils/tools";
 
 export default class BindFail extends Component {
     constructor(props) {
