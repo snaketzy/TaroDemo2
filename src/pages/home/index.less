@@ -1,0 +1,81 @@
+.container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+
+.container .item{
+    width:32.8%;
+    height: 2rem;
+    font-size: 0.4rem;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0.02rem solid #fff;
+    background-color: #448AFF;
+}
+.stepContainer{
+    height: 1.2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+   justify-content: center;
+}
+.stepContainer .top{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+.stepContainer .top .item{
+    color:#999;
+    font-size: 0.24rem;
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius:50%; 
+    background-color: #999;
+    color:#fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.06rem;
+    line-height:  0.36rem;
+    position: relative;
+}
+
+
+.stepContainer .top .item:nth-child(2)::after{
+    content: '';
+    width: 1.9rem;
+    height: 0.02rem;
+    background-color: #ccc;
+    position: absolute;
+    left: 0.46rem;
+    top: 0.18rem;
+}
+
+.stepContainer .top .item:nth-child(2)::before{
+    content: '';
+    width: 1.9rem;
+    height: 0.02rem;
+    background-color: #ccc;
+    position: absolute;
+    right: 0.46rem;
+    top: 0.18rem;
+}
+
+.stepContainer .bottom{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.stepContainer .bottom .item{
+    color:#999;
+    font-size: 0.24rem;
+}
+
+
+
+

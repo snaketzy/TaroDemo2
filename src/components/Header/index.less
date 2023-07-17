@@ -1,3 +1,6 @@
+
+@import "../../common/variable.less";
+
 * {
   box-sizing: border-box;  
   -moz-box-sizing: border-box;
@@ -6,7 +9,7 @@
 
 .containerHeader{
     // height: 1.28rem;
-    height: 0.92rem;
+    height: 0.92rem * @rate;
     width: 100%;
     position:fixed;
     left: 0;
@@ -19,7 +22,7 @@
 }
 
 .containerHeader .Header{
-    height: 0.92rem;
+    height: 0.92rem * @rate;
     background-color: #fff;
     // background-color: #448AFF;
     width: 100%;
@@ -33,25 +36,25 @@
     height: 100%;
     display: flex;
     align-items: center;
-    width: 0.8rem;
+    width: 0.8rem * @rate;
 }
 
 .containerHeader .headerLeft img{
-    width: 0.18rem;
-    height: 0.34rem;
+    width: 0.18rem * @rate;
+    height: 0.34rem * @rate;
     display: flex;
     align-items: center;
-    padding-left: 0.3rem;
+    padding-left: 0.3rem * @rate;
     box-sizing: initial;
 }
 
 .containerHeader .headerTitle{
-    font-size: 0.34rem;
+    font-size: 0.34rem * @rate;
     color: #333;
     // color: #fff;
     font-weight: 400;
 }
 
 .containerHeader .headerRight{
-    width: 0.8rem;
+    width: 0.8rem * @rate;
 }

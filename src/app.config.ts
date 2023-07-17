@@ -1,6 +1,6 @@
 export default defineAppConfig({
   pages: [
-    'pages/default/index',
+    'pages/main/index',
     'pages/privacy/PrivacyAgree'
   ],
   window: {

@@ -1,0 +1,115 @@
+.container{
+    display: flex;
+    // background-color: #f7f7ff;
+    flex-direction: column;
+    align-items: center;
+ }
+
+ .container .topCardList{
+     width: 6.86rem;
+     height: 2.36rem;
+     display: flex;
+     justify-content: space-between;
+     margin-top: 1.2rem;
+ }
+
+ .container .topCardList .cardItem{
+    width: 3.28rem;
+    height: 2.36rem;
+    background-color: #fff;
+    border-radius: 0.12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow:0 .106667rem .266667rem 0 hsla(0,8%,83%,.4);
+    position: relative;
+ }
+
+ .container .topCardList .cardItem .title{
+     font-size: 0.32rem;
+     color: #999;
+ }
+
+ .container .topCardList .cardItem .num{
+    font-size: 0.76rem;
+    color: #333;
+}
+
+.container .topCardList .cardItem .willEnd{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: #F5A623;
+    color: #fff;
+    font-size: 0.24rem;
+    height: 0.4rem;
+    width: 100%;
+    border-bottom-left-radius: 0.12rem;
+    border-bottom-right-radius: 0.12rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container .topCardList .cardItem .willEnd:after{
+    content:"";
+    position:absolute;
+    top:-.133333rem;
+    left:49%;
+    margin-left:-.08rem;
+    width:0;
+    height:0;
+    border-left:.16rem solid transparent;
+    border-right:.16rem solid transparent;
+    border-bottom:.16rem solid #F5A623
+}
+
+ .container .bottomCardList .cardbottomItem{
+    width: 6.86rem;
+    height:1.76rem;
+    margin-top: 0.32rem;
+    border-radius: 0.12rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow:0 .106667rem .266667rem 0 hsla(0,8%,83%,.4)
+ }
+
+ .container .bottomCardList .cardbottomItem .imgWrap{
+     display: flex;
+     flex-direction: row;
+     padding-left: 0.48rem;
+ }
+
+ .container .bottomCardList .cardbottomItem img{
+     width: 0.92rem;
+     height: 0.92rem;
+     margin-right: 0.28rem;
+ }
+
+ .container .bottomCardList .cardbottomItem .hasSignWrap .hasSign{
+    font-size: 0.48rem;
+    color: #333;
+ }
+
+ .container .bottomCardList .cardbottomItem .hasSignWrap .title{
+    font-size: 0.32rem;
+    color: #999;
+ }
+
+ .container .bottomCardList .cardbottomItem .btn{
+     width: 1.5rem;
+     height: 0.6rem;
+     text-align: center;
+     background: linear-gradient(90deg,#1176fc,#40c7fe);
+     border-radius: 0.31rem;
+     color: #fff;
+     margin-right: 0.48rem;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 0.28rem;
+ }

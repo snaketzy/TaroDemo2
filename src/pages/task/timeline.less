@@ -1,0 +1,85 @@
+.timeline {
+  width: 100%;
+  display: flex;
+}
+
+.timeline .oneStep {
+  width: 100%;
+  text-align: center;
+  font-size: 0.26rem;
+  position: relative;
+}
+
+.timeline .content {
+  display: flex;
+  justify-content: center;
+}
+
+.timeline .content div {
+  font-size: 0.26rem;
+  color: #999;
+  border-radius: 0.28rem;
+  padding: 0 0.12rem;
+  line-height: 0.48rem;
+  height: 0.48rem;
+  position: relative;
+}
+
+.timeline .oneStep.active .content div {  
+  background: #0082FF;
+  color: #fff;  
+}
+
+.timeline .oneStep.active .content div:before {
+  content: "";
+  position: absolute;
+  bottom: -0.13rem;
+  left: 50%;
+  transform: translate(-50%);
+  border-left: solid 0.16rem transparent;
+  border-right: solid 0.16rem transparent;
+  border-top: solid 0.16rem #0082FF;
+}
+
+.timeline .line {
+  width: 100%;
+  height: 0.35rem;
+  display: flex;
+}
+
+.timeline .line div {
+  width: 100%;
+  border-bottom: solid 0.04rem #d8d8d8;
+}
+
+.timeline .oneStep:first-child .line div:first-child {
+  border-bottom: none;
+}
+
+.timeline .oneStep:last-child .line div:last-child {
+  border-bottom: none;
+}
+
+.timeline .dot {
+  position: absolute;
+  left: 42%;
+  bottom: -0.14rem;
+  display: inline-block;
+  width: 0.30rem;
+  height: 0.30rem;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.timeline .dot div {
+  width: 0.18rem;
+  height: 0.18rem;
+  background: #d8d8d8;
+  border-radius: 50%;
+  margin: 0 auto;
+  margin-top: 0.05rem;
+}
+
+.timeline .oneStep.active .dot div {
+  background: #0082FF;
+}

@@ -78,7 +78,7 @@ const config = {
       mode: "hash",
       customRoutes: {
         // "页面路径": "自定义路由"
-        '/pages/default/index': '/index',
+        '/pages/main/index': '/index',
         '/pages/privacy/PrivacyAgree': '/privacyagree'
       },
     },

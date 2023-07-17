@@ -1,0 +1,338 @@
+.taskList {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f0f0f0;
+  touch-action: none;
+}
+
+.taskList .tab {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 0.92rem;
+  border-bottom: solid 0.04rem #d8d8d8;
+  background: #fff;
+}
+
+.taskList .tab div {
+  height: 1.08rem;
+  line-height: 1.04rem;
+  font-size: 0.32rem;
+  color: #d8d8d8;
+  width: 100%;
+  text-align: center;
+}
+
+.taskList .tab div.current {
+  color: #333;
+  position: relative;
+}
+
+.taskList .tab div.current:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%);
+  width: 0.6rem;
+  height: 0.06rem;
+  background: #43A3FF;
+}
+
+.taskList .listArea {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.taskList .autoOrder {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.4rem;
+  height: 1.08rem;
+  line-height: 1.1rem;
+  background: #fff;
+}
+
+.taskList .autoOrder div:first-child {
+  color: #333;
+  font-size: 0.44rem;
+}
+
+.taskList .autoOrder div:last-child {
+  width: 1.08rem;
+  height: 0.64rem;
+  border-radius: 0.32rem;
+  background: #e4e4e4;
+  line-height: 0.95rem;
+  padding: 0 0.07rem;
+  margin-top: 0.24rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.taskList .autoOrder div:last-child span {
+  display: inline-block;
+  width: 0.52rem;
+  height: 0.52rem;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  left: 0.08rem;
+}
+
+.taskList .autoOrder div.auto {
+  background: #7ED321;
+  text-align: right;
+}
+
+.taskList .autoOrder div.auto span {
+  left: initial;
+  right: 0.08rem;
+}
+
+.taskList .order {
+  padding: 0.1rem 0 0.4rem 0;
+  background: #fff;
+  margin-top: 0.2rem;
+}
+
+.taskList .order .title {
+  padding: 0 0.44rem;
+  display: flex;
+  justify-content: space-between;
+  height: 0.86rem;
+  border-bottom: solid 0.04rem #f0f0f0;
+}
+
+.taskList .order .title div:first-child {
+  font-size: 0.4rem;
+  line-height: 0.8rem;
+}
+
+.taskList .order .title div:first-child span {
+  font-size: 0.3rem;
+}
+
+.taskList .order .title div:last-child {
+  height: 0.4rem;
+  background: #43A3FF;
+  border-radius: 0.04rem;
+  color: #fff;
+  padding: 0.08rem;
+  line-height: 0.26rem;
+  font-size: 0.28rem;
+  margin-top: 0.16rem;
+}
+
+.taskList .order .taskName {
+  padding: 0.2rem 0.44rem;
+  font-size: 0.36rem;
+  color: #333;
+  line-height: 0.48rem;
+  font-weight: bold;
+}
+
+.taskList .order .taskType img {
+  width: 0.36rem;
+  height: 0.36rem;
+  vertical-align: middle;
+}
+
+.taskList .order .taskType {
+  padding: 0 0.44rem;
+}
+
+.taskList .order .taskType span {
+  margin: 0 0.1rem;
+  font-size: 0.28rem;
+}
+
+.taskList .order .taskAddr {
+  padding: 0.1rem 0.44rem;
+}
+
+.taskList .order .taskAddr {
+  display: inline-block;
+  min-width: inherit;
+  width: 100%;
+  font-size: 14px;
+  color: #333;
+}
+
+.taskList .order .taskAddr div:nth-child(1) {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  line-height: 0.4rem;
+}
+
+.taskList .order .taskAddr div:nth-child(1) div:nth-child(1) {
+  min-width: initial;
+  width: 0.46rem;
+}
+
+.taskList .order .taskAddr div:nth-child(1) div:nth-child(1) img {
+  width: 0.36rem;
+  height: 0.46rem;
+  vertical-align: middle;
+}
+
+.taskList .order .taskAddr div:nth-child(1) div:nth-child(2) {
+  padding-top: 0;
+  width: calc(100% - 0.46rem);
+}
+
+.taskList .order .taskTime {
+  padding: 0.25rem 0.44rem;
+  display: flex;
+}
+
+.taskList .order .taskTime div:first-child {
+  width: 0.5rem;
+}
+
+.taskList .order .taskTime div:first-child img {
+  width: 0.36rem;
+  height: 0.36rem;  
+}
+
+.taskList .order .taskTime div:nth-child(2) {
+  text-align: left;
+  flex-grow: 1;
+}
+
+.taskList .order .taskTime div:nth-child(2) p {
+  font-size: 0.28rem;
+}
+
+.taskList .order .taskTime div:nth-child(2) p:first-child {
+  margin-bottom: 0.12rem;
+}
+
+.taskList .order .taskTime div:last-child {
+  width: 3rem;
+  text-align: right;
+  font-size: 0.28rem;
+  font-weight: bold;
+}
+
+.taskList .order .btn {
+  padding: 0 0.44rem;
+}
+
+.taskList .order .btn button {
+  padding: 0 0.44rem;
+  outline: none;
+  width: 100%;
+  height: 0.8rem;
+  font-size: 0.32rem;
+  border: none;
+  background: #43A3FF;
+  color: #fff;
+  border-radius: 0.08rem;
+}
+
+.taskList .order .pic {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.44rem;
+}
+
+.taskList .order .pic div {
+  width: 19%;
+  max-width: 1.2rem;
+  height: 1.2rem;
+}
+
+.taskList .order .pic div img {
+  width: 100%;
+  height: 100%;
+}
+
+.taskList .order .cancel {
+  padding: 0 0.44rem;  
+}
+
+.taskList .order .cancel div:first-child {
+  padding: 0.2rem 0.4rem;
+  background: #F0F0F0;
+  color: #999;
+  font-size: 0.28rem;
+  border-radius: 0.08rem;
+  min-height: 0.72rem;
+  line-height: 0.44rem;
+}
+
+.taskList .order .cancel div:last-child {
+  color: #9B9B9B;
+  text-align: right;
+  font-size: 0.28rem;
+  margin-top: 0.28rem;
+}
+
+.taskList .order .company {
+  padding: 0 0.44rem 0.32rem 0.44rem;
+}
+
+.taskList .order .company span {
+  background: #C6E2FF;
+  color: #0082FF;
+  border-radius: 0.04rem;
+  font-size: 0.28rem;
+  margin-left: 0.5rem;
+  padding: 0.04rem;
+  display: inline-block;
+  line-height: 0.36rem;
+}
+
+.taskList .noData {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100% - 4.4rem);
+}
+
+.taskList .noData img {
+  width: 1.8rem;
+  height: 1.9rem;
+  margin: 0 auto;
+  margin-bottom: 0.2rem;
+}
+
+.taskList .noData div {
+  color: #999;
+  margin: 0 auto;
+}
+
+.signCt {
+  padding-top: 0.54rem;
+}
+
+.signCt iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.signText {
+  display: flex;
+  padding: 0.4rem 0;
+}
+
+.signText span {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.2rem;
+}
+
+.signText span img {
+  width: 100%;
+  height: 100%;
+}
+
+.signText p:nth-child(2) {
+  color: #999;
+}

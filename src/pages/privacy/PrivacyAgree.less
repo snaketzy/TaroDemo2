@@ -1,24 +1,26 @@
 
+@import "../../common/variable.less";
+
 .container{
     display: flex;
     flex-direction: column;
-    padding: 0.4rem;
-    font-size: 0.28rem;
+    padding: 0.4rem * @rate;
+    font-size: 0.28rem * @rate;
     color: #333;
-    line-height: 0.4rem;
+    line-height: 0.4rem * @rate;
     text-align: justify;
-    margin-top: 0.92rem;
+    margin-top: 0.92rem * @rate;
  }
  .title{
     color: #333;
-    font-size: 0.24rem;
-    margin-top: 0.4rem;
-    margin-bottom: 0.2rem;
+    font-size: 0.24rem * @rate;
+    margin-top: 0.4rem * @rate;
+    margin-bottom: 0.2rem * @rate;
     font-weight: bold;
 }
 .describe{
     color: #333;
-    font-size: 0.24rem;
-    line-height: 0.4rem;
+    font-size: 0.24rem  * @rate;
+    line-height: 0.4rem * @rate;
     text-align: justify;
 }

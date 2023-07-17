@@ -1,0 +1,268 @@
+.container .cardInfoWrap{
+    display: flex;
+    flex-direction: row;
+    margin-top: 1.12rem;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    padding: 0 0.44rem;
+}
+
+.container .cardInfoWrap .left{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.24rem 0;
+}
+
+.container .cardInfoWrap .left img{
+    width: 0.92rem;
+    height: 0.92rem;
+    margin-right: 0.2rem;
+}
+
+.container .cardInfoWrap .left .cardInfo{
+    display: flex;
+    flex-direction: column;
+}
+
+.container .cardInfoWrap .left .cardInfo .bankName{
+    color: #333;
+    font-size: 0.32rem;
+    font-weight: 400;
+    line-height: 0.44rem;
+}
+.container .cardInfoWrap .left .cardInfo .bankInfo{
+    color: #999;
+    font-size: 0.28rem;
+    line-height: 0.4rem;
+    font-weight: 400;
+}
+
+.container .cardInfoWrap .rightIcon{
+    width: 0.34rem;
+    height: 0.38rem;
+}
+
+
+.container .withdrawWrap{
+    background-color: #fff;
+    margin-top: 0.2rem;
+    padding:0.24rem 0.36rem;
+}
+
+.container .withdrawWrap .withdrawText,.container .withdrawWrap .canWithdrawText{
+    font-size: 14px;
+    color:#999;
+    font-weight: 400;
+    line-height:0.4rem;
+}
+
+.container .withdrawWrap .withdrawInput{
+    border-bottom: 0.02rem solid #f0f0f0;
+    margin-bottom: 0.16rem;
+    margin-top: 0.4rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-top: none;
+}
+
+.container .withdrawWrap .withdrawInput span{
+    font-size:0.6rem;
+    font-weight:bold;
+    color:rgba(17,17,17,1);
+    line-height:40px;
+}
+
+.container .withdrawWrap .withdrawInput input{
+    font-size:0.92rem;
+    font-weight:bold;
+    color:rgba(17,17,17,1);
+    line-height:40px;
+    width: 6rem;
+    padding-left: 0.12rem;
+    outline: none;
+    border: 0.02rem solid #fff;
+    -webkit-appearance: none; 
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0); 
+}
+
+.container .button{
+    height: 0.8rem;
+    width: 6.74rem;
+    background: #43A3FF;
+    margin: 0.6rem auto;
+    font-size: 0.36rem;
+    color: white;
+    border-radius: 0.4rem;
+    outline: none;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container .pwdModal{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background:rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container .pwdModal .contentWrap{
+    width: 100%;
+    height: 4.88rem;
+    background-color: #F5F5F5;
+}
+
+.container .pwdModal .contentWrap .content{
+    height: 100%;
+   margin: 0 0.34rem;
+}
+
+
+.container .pwdModal .contentWrap .content .title{
+    border-bottom: 0.02rem solid #E4E4E4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 1.18rem;
+    margin: 0;
+}
+
+.container .pwdModal .contentWrap .content div{
+   font-size: 0.48rem;
+   color: #979797;
+}
+
+
+.container .pwdModal .contentWrap .content span{
+    font-size: 0.36rem;
+    color: #333;
+    font-weight:600;
+    line-height:0.5rem;
+ }
+
+ .container .pwdModal .contentWrap .content .moneyTitle{
+     width:100%;
+     text-align: center;
+     font-size:0.28rem;
+     font-weight:400;
+     color:#333;
+     line-height:0.4rem;
+     padding: 0.3rem 0;
+ }
+ 
+
+ 
+ .container .gropItem{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 1.12rem;
+    border: 0.02rem solid #ccc;
+    border-radius: 0.1rem;
+}
+ .container .gropItem .input{
+    width: 6.76rem;
+    display: flex;
+    height: 1.12rem;
+    position: absolute;
+}
+
+
+
+ .container .gropItem .input input{
+    color: #000!important;
+    border: none;
+    border-right: 0.02rem solid #CCC;
+    outline: none;
+    width:1.11rem;
+    padding: 0;
+    font-size: 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+    display: inline-block;
+    border-radius: 0;
+    background-color: white;
+}
+
+ .container .gropItem .input input[disabled]{
+    color: #000;  
+    -webkit-text-fill-color:#000;  
+    -webkit-opacity:1;  
+    opacity: 1;  
+}
+
+ .container .gropItem .input input:nth-child(1){
+   
+    border-top-left-radius: 0.1rem;
+    border-bottom-left-radius: 0.1rem;
+}
+ .container .gropItem .input input:nth-child(6){
+   
+    border-right: none;
+
+}
+ .container .gropItem .largeinput{
+
+    width: 6.76rem;
+    display: flex;
+    height: 1.12rem;
+
+   position: relative;
+   left: 0;
+   top: 0;
+   width: 6.76rem!important;
+   height: 1.12rem;
+   z-index: 0;
+   background: red;
+   opacity: 0;
+   outline: none;
+   border: none;
+   color: transparent!important;
+   caret-color: transparent;
+
+}
+
+ .container .title {
+    font-size:0.28rem;
+    font-family:PingFangSC-Regular;
+    font-weight:400;
+    color:#999;
+    line-height:0.4rem;
+    margin-top: 0.4rem;
+    text-align: left;
+    width: 100%;
+}
+
+ .container .button{
+    height: 0.8rem;
+    width: 5.98rem;
+    background: #43A3FF;
+    margin-top: 1.4rem;
+    font-size: 0.36rem;
+    color: white;
+    border-radius: 0.4rem;
+    outline: none;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.container .content .forgetpwd{
+    width:100%;
+    text-align: right;
+    font-size:0.28rem !important;
+    font-weight:400;
+    color:#0082FF!important;
+    line-height:0.4rem;
+    margin-top: 0.2rem;
+}
