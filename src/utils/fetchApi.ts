@@ -9,7 +9,7 @@ interface OptionType {
 }
 
 
-export default (options: OptionType, callback: any) => {
+export default (options: OptionType, callback: {success:any, fail:any}) => {
   let openId = localStorage.getItem('openId');
   let clientId = localStorage.getItem('clientId');
 
@@ -50,6 +50,7 @@ export default (options: OptionType, callback: any) => {
           icon: 'none',
           mask: true,
         });
+        callback.fail()
         return;
       }
       // return data;

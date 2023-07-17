@@ -7,6 +7,7 @@ import { connect } from "react-redux";
 import { ApplicationState } from 'src/models';
 import * as Api from "../../services/main";
 import './Index.less';
+import Taro from '@tarojs/taro';
 
 
 interface OwnState {
@@ -131,6 +132,9 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
                   }
                 })
                 // this.verificationIdentity(res.identityStatus);
+            },
+            fail: function() {
+              // Taro.navigateTo({url:"index"})
             }
         });
     }
