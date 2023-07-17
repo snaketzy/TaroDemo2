@@ -309,16 +309,16 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
 
   renderIdentityStatus = (status) => {
       if (status == 0) {
-          return <span style={{ color: '#FF7182', lineHeight: '0.4rem' }}>未实名</span>;
+          return <span style={{ color: "#FF7182", lineHeight: "0.4rem" }}>未实名</span>;
       }
       else if (status == 1) {
-          return <span style={{ color: '#FF7182', lineHeight: '0.4rem' }}>请完善实名信息</span>;
+          return <span style={{ color: "#FF7182", lineHeight: "0.4rem" }}>请完善实名信息</span>;
       }
       else if (status == 4) {
-          return <span style={{ color: '#FF7182', lineHeight: '0.4rem' }}>已过期</span>;
+          return <span style={{ color: "#FF7182", lineHeight: "0.4rem" }}>已过期</span>;
       }
       else {
-          return '已实名';
+          return "已实名";
       }
   }
 
@@ -339,12 +339,14 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
 
   
   render () {
+    const page = document.querySelector(".taro_page");
+    page?.setAttribute("style","background:#f2f2f2")
     const { result, isShowBalance, balance, isShowBindBank, isShowVoucher, voucherData, signURL, isHideBack } = this.state;
     const themeConfig = this.props.appState.themeConfig;
     
     return (
       <View>
-        <div >
+        <div>
           <Alert isShow={isShowBindBank} onOk={this.onOk} onCancel={this.onCancel} cancelText='取消' okText='去设置' content='您当前暂未绑定银行卡，无法提现，是否前去绑定银行卡？' />
           <Alert isShow={isShowVoucher} onOk={this.onOkVoucher} onCancel={this.onCancelVoucher} cancelText='取消' okText='去签署' content={voucherData.hint} />
           <Header title={themeConfig && themeConfig.title} parent={this} isHideBack={isHideBack} goBack={this.goBack} />

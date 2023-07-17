@@ -6,7 +6,7 @@ const getMainUserInfo = (data: any, {success}) => fetchApi({method:"post",url:"/
 /**
  *  提现前置判断
  */
-const fetchWithdraw = (params, {success}) => fetchApi({method:"post", url:"balances/withdraw/pre", data: params},{success});
+const fetchWithdraw = (params, {success}) => fetchApi({method:"post", url:"/makerApi/balances/withdraw/pre", data: params},{success});
 
 
 export {
