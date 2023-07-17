@@ -11,6 +11,8 @@ export interface AppState {
     selectBankInfo: any;
     /**用户信息 */
     userInfo: any;
+    /**颜色配置 */
+    themeConfig: any;
 }
 
 /**模块初始state */
@@ -18,7 +20,8 @@ const initialState: AppState = {
     openId: undefined,
     clientId: undefined,
     selectBankInfo: {},
-    userInfo: undefined
+    userInfo: undefined,
+    themeConfig: undefined
 }
 
 
