@@ -1,27 +1,53 @@
 
-import React, { Component } from 'react';
-import style from './accountlist.less';
+import React, { Component, PropsWithChildren } from 'react';
 import Header from '../../components/Header';
 import { Images } from '../../utils/images';
 import DatePicker from 'react-mobile-datepicker';
 import { formatDate , getUrlHash ,getUrlParam} from '../../utils/tools';
-import Api from '../../Api/api';
+import * as Api from "../../services/account";
+import Taro from '@tarojs/taro';
 import Toast from '../../components/Toast';
+import './AccountList.less';
+import { connect } from "react-redux";
+import { ApplicationState } from 'src/models';
+
+
+interface OwnState {
+  [x:string]: any;
+  time: any;
+  isOpen: boolean;
+  pageNo: number;
+  isNext: boolean;
+  dataList: any[];
+  data: any;
+  scrollTop: number;
+}
+
+@connect(({ appState ,realNameState }: ApplicationState) => {
+  return ({
+    appState,
+    realNameState
+  })
+})
 
 /**
  * 账单
  */
-class AccountList extends Component {
+class AccountList extends Component<PropsWithChildren, OwnState> {
   scrollObj = {};  
-  state = {
-    time: new Date(),
-    isOpen: false,
-    pageNo: 0,
-    isNext:true,
-    dataList: [],
-    data : {}, 
-    scrollTop: 0,
+  constructor(props) {
+    super(props);
+    this.state = {
+      time: new Date(),
+      isOpen: false,
+      pageNo: 0,
+      isNext:true,
+      dataList: [],
+      data : {}, 
+      scrollTop: 0,
+    }
   }
+  
   // 显示日历
   showCalendar = () => {
     this.setState({ isOpen: true });
@@ -61,11 +87,10 @@ class AccountList extends Component {
       pageSize:20,
     };
     if(pageNo == 0){
-      Toast.loading();
+      Taro.showLoading()
     }
     Api.getPersonalIncomesList(requestParam,{
       success: function (res) {
-          Toast.hide();
           if(res == null){
             return;
           }
@@ -80,9 +105,6 @@ class AccountList extends Component {
             isNext:res.salaryList!=null ? res.salaryList.length == 20 : false,
             dataList: [...dataList, ...res.salaryList],
           }); 
-      },
-      fail: function (res) {
-          Toast.hide();
       }
     })
   }
@@ -111,8 +133,6 @@ class AccountList extends Component {
     var selectedDate = formatDate(this.state.time,"YYYY年mm月");
     return nowDate == selectedDate ? '本月' : selectedDate;
   }
-
-
 
 
     getMoney = (item) => {
@@ -178,7 +198,7 @@ onItemClick = (item) => {
   goBack = () => {
     let openId = getUrlParam('openId')|| localStorage.getItem('openId');
     let clientId = getUrlParam('clientId') || localStorage.getItem('clientId');
-    this.props.history.push(`/main?openId=${openId}&clientId=${clientId}`);
+    Taro.navigateTo({url: `main?openId=${openId}&clientId=${clientId}`});
   }
 
   render() {
@@ -199,43 +219,41 @@ onItemClick = (item) => {
     const listHeight = (document.documentElement.clientHeight || document.body.clientHeight) - 116;
 
     return (
-      <div className={style.accountContainer}>
+      <div className="accountContainer">
         <Header title='账单' parent={this} goBack = {this.goBack}/>
-        <div className={style.dateFilterWrap}>
-          <div className={style.dateWrap} onClick={this.showCalendar}>
-            <img className={style.iconDate} src={Images.icon_date} />
+        <div className="dateFilterWrap">
+          <div className="dateWrap" onClick={this.showCalendar}>
+            <img className="iconDate" src={Images.icon_date} />
             <span>{this.getDate()}</span>
-            <img className={style.iconBlueBottom} src={Images.icon_sanjiao_blue_bottom} />
+            <img className="iconBlueBottom" src={Images.icon_sanjiao_blue_bottom} />
           </div>
-          <div className={style.incomeWrap}>
+          <div className="incomeWrap">
             <span>{ data.totalSalaryAmount ==  null ? '收入 0.00' : '收入 ' + data.totalSalaryAmount}</span>
           </div>
         </div>
 
         {dataList == null || dataList.length == 0 ? (
-              <div className={style.noAccountWrap}>
+              <div className="noAccountWrap">
                 <img src={Images.icon_empty} />
                 <span>您还没有账单</span>
               </div> 
-          ) :(  <div className={ `${style.listItemWrap} list-account`} ref='accountList' style={{height: listHeight}}>{
+          ) :(  <div className="listItemWrap list-account" ref='accountList' style={{height: listHeight}}>{
                     Object.keys(dataList).length > 0 && dataList.map((item, index) => {
                       return (
-                        <div key={index} className={style.itemWrap} onClick={this.onItemClick.bind(this, item)}>
-                          <div className={style.leftContent}>
-                            <div className={style.companyName}>{item.companyName}</div>
-                            <div className={style.incomeType}>{this.moneyStatus(item)}</div>
-                            <div className={style.incomeDate}>{item.salaryPayTime}</div>
+                        <div key={index} className="itemWrap" onClick={this.onItemClick.bind(this, item)}>
+                          <div className="leftContent">
+                            <div className="companyName">{item.companyName}</div>
+                            <div className="incomeType">{this.moneyStatus(item)}</div>
+                            <div className="incomeDate">{item.salaryPayTime}</div>
                           </div>
-                          <div className={style.rightContent}>{this.getMoney(item)}</div>
+                          <div className="rightContent">{this.getMoney(item)}</div>
                         </div>                     
                       )
                   })
                   }
                 </div>)
-              
           }
        
-
         <DatePicker
           theme='default'
           value={this.state.time}
@@ -243,7 +261,6 @@ onItemClick = (item) => {
           onSelect={this.datepickerSelect}
           onCancel={this.datepickerCancel}
           dateConfig={dateConfig}
-          theme={'ios'}
           max={new Date(new Date().getFullYear(), new Date().getMonth()+1)}
           headerFormat='YYYY年MM月'
         />

@@ -1,35 +1,36 @@
+@import "../../common/variable.less";
 
 .formBody {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0.2rem 0.4rem;
+    padding: 0.2rem * @rate 0.4rem * @rate;
     background: white;
-    margin-top: 1.12rem;
+    margin-top: 1.12rem * @rate;
 }
 .topTitleContainer {
-    height: 1.2rem;
+    height: 1.2rem * @rate;
     background:white;
-    margin-top: 0.92rem;
-    padding: 0 0.4rem;
+    margin-top: 0.92rem * @rate;
+    padding: 0 0.4rem * @rate;
     
 }
 
 .topTitleContainer .topTitle {
-    font-size:0.24rem;
+    font-size:0.24rem * @rate;
     font-family:PingFangSC-Regular;
     font-weight:400;
     color:rgba(255,87,69,1);
-    line-height:0.34rem;
+    line-height:0.34rem * @rate;
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding-top: 0.2rem;
+    padding-top: 0.2rem * @rate;
 }
 .topTitleContainer .topTitle img {
-    margin-right: 0.06rem;
-    width: 0.24rem;
-    height: 0.24rem;
+    margin-right: 0.06rem * @rate;
+    width: 0.24rem * @rate;
+    height: 0.24rem * @rate;
 }
 
 
@@ -37,13 +38,13 @@
     width: 100%;
     display: flex;
     flex-direction: row;
-    height: 1.16rem;
+    height: 1.16rem * @rate;
     align-items: center;
-    border-bottom: 0.02rem solid #f5f5f9;
+    border-bottom: 0.02rem * @rate solid #f5f5f9;
 }
 .formBody .group_item .title{
-    width: 1.3rem;
-    font-size: 0.3rem;
+    width: 1.3rem * @rate;
+    font-size: 0.3rem * @rate;
     color: #333333;
     display: flex;
     justify-content: space-between;
@@ -55,14 +56,14 @@
     justify-content: space-between;
 }
 .formBody .group_item .inputphone{
-   width: 5rem;
+   width: 5rem * @rate;
 }
 .formBody .group_item .input .input-component{
     width: 100%;
-    font-size: 0.3rem;
+    font-size: 0.3rem * @rate;
     color: #333333;
     border: none;
-    padding-left: 0.4rem;
+    padding-left: 0.4rem * @rate;
     outline: none;
     background-color: #fff;
 }
@@ -70,7 +71,7 @@
 .formBody .group_item .input .input-component::-webkit-input-placeholder{
     color: #ccc;  
     font-weight: 200;
-    font-size: 0.3rem;
+    font-size: 0.3rem * @rate;
 }
 .formBody .group_item .input .input-component::-moz-placeholder{
     color: #ccc;  
@@ -85,38 +86,38 @@
     align-items: center;
 }
 .formBody .group_item .input .smscodebody .line{
-    width:0.02rem;
-    height:0.38rem;
+    width:0.02rem * @rate;
+    height:0.38rem * @rate;
     background:#ccc;
-    margin-right: 0.3rem;
+    margin-right: 0.3rem * @rate;
 }
 .formBody .group_item .input .smscodebody .smscode{
-    width:1.8rem;
-    height:0.42rem;
-    font-size:0.3rem;
+    width:1.8rem * @rate;
+    height:0.42rem * @rate;
+    font-size:0.3rem * @rate;
     font-family:PingFangSC-Regular;
     font-weight:400;
     color:#0082FF;
-    line-height:0.42rem;
+    line-height:0.42rem * @rate;
 }
 
 .formBody .message{
-    font-size:0.24rem;
+    font-size:0.24rem * @rate;
     font-family:PingFangSC-Regular;
     font-weight:400;
     color:#666;
-    line-height:0.34rem;
-    margin-top: 0.12rem;
+    line-height:0.34rem * @rate;
+    margin-top: 0.12rem * @rate;
 }
 .formBody .button{
-    height: 0.88rem;
-    width: 6.7rem;
+    height: 0.88rem * @rate;
+    width: 6.7rem * @rate;
     background:#43A3FF;
-    margin-top: 0.38rem;
-    margin-bottom: 0.6rem;
-    font-size: 0.34rem;
+    margin-top: 0.38rem * @rate;
+    margin-bottom: 0.6rem * @rate;
+    font-size: 0.34rem * @rate;
     color: white;
-    border-radius: 0.44rem;
+    border-radius: 0.44rem * @rate;
     outline: none;
     border: 0;
     display: flex;
@@ -126,17 +127,17 @@
 
 .bottomStyle{
     color: #333333;
-    font-size: 0.28rem;
+    font-size: 0.28rem * @rate;
     // position: absolute;
     // left: 0;
-    // bottom: 0.9rem;
+    // bottom: 0.9rem * @rate;
     width: 100%;
     text-align: center;
 }
 
 .bottomStyle .contactCustomer{
     color: #0082FF;
-    font-size: 0.28rem;
+    font-size: 0.28rem * @rate;
 }
 
 .wrapStyle{

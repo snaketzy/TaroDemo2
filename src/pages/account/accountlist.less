@@ -1,35 +1,37 @@
+@import "../../common/variable.less";
+
 .accountContainer{
-    margin-top: 0.92rem;
+    margin-top: 0.92rem * @rate;
     position: fixed;
     width: 100%;
     background-color: #fff;
 }
 
 .accountContainer .filterWrap{
-    height: 0rem;
+    height: 0rem * @rate;
     width: 100%;
     display: flex;
     flex-direction: row;
-    border-bottom: 0.02rem solid #f0f0f0;
+    border-bottom: 0.02rem * @rate solid #f0f0f0;
     align-items: center;
     background-color: #fff;
     position: fixed;
     left: 0;
-    top: 0.92rem;
+    top: 0.92rem * @rate;
 }
 
 .accountContainer .filterWrap span{
-    font-size: 0.28rem;
+    font-size: 0.28rem * @rate;
     color: #333;
     font-weight: 400;
-    line-height: 0.4rem;
-    margin-left: 0.44rem;
-    margin-right: 0.16rem;
+    line-height: 0.4rem * @rate;
+    margin-left: 0.44rem * @rate;
+    margin-right: 0.16rem * @rate;
 }
 
 .accountContainer .filterWrap img{
-   width: 0.18rem;
-   height: 0.12rem;
+   width: 0.18rem * @rate;
+   height: 0.12rem * @rate;
 }
 
 .accountContainer .filterItemWrap{
@@ -38,7 +40,7 @@
     background-color: rgba(0, 0, 0, 0.3);
     position: fixed;
     left: 0;
-    top: 1.92rem;
+    top: 1.92rem * @rate;
 }
 
 .accountContainer .filterItemWrap .content{
@@ -47,44 +49,44 @@
 }
 
 .accountContainer .dateFilterWrap{
-    height: 1.4rem;
+    height: 1.4rem * @rate;
     display: flex;
     flex-direction:row;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding-left: 0.44rem;
-    padding-right: 0.44rem;
+    padding-left: 0.44rem * @rate;
+    padding-right: 0.44rem * @rate;
     border-bottom: 0.02rem solid #f0f0f0;
     overflow-y: hidden;
     background-color: #f0f0f0;
 }
 
 .accountContainer .dateFilterWrap .dateWrap{
-    height: 0.6rem;
+    height: 0.6rem * @rate;
     background-color: #ffffff;
-    border-radius: 0.3rem;
+    border-radius: 0.3rem * @rate;
     display: flex;
     align-items: center;
     justify-content:space-around;
-    padding: 0 0.24rem;
+    padding: 0 0.24rem * @rate;
 }
 
 .accountContainer .dateFilterWrap .dateWrap .iconDate{
-    height: 0.32rem;
-    width: 0.32rem;
+    height: 0.32rem * @rate;
+    width: 0.32rem * @rate;
 }
 
 .accountContainer .dateFilterWrap .dateWrap span{
-    font-size: 0.28rem;
+    font-size: 0.28rem * @rate;
     color: #43A3FF;
     font-weight: 400;
-    line-height: 0.4rem;
-    margin: 0 0.16rem;
+    line-height: 0.4rem * @rate;
+    margin: 0 0.16rem * @rate;
 }
 .accountContainer .dateFilterWrap .dateWrap .iconBlueBottom{
-    width: 0.18rem;
-    height: 0.12rem;
+    width: 0.18rem * @rate;
+    height: 0.12rem * @rate;
 }
 
 .accountContainer .dateFilterWrap .incomeWrap{
@@ -95,10 +97,10 @@
 
 
 .accountContainer .dateFilterWrap .incomeWrap span{
-    font-size: 0.28rem;
+    font-size: 0.28rem * @rate;
     color: #9B9B9B;
     font-weight: 400;
-    line-height: 0.4rem;
+    line-height: 0.4rem * @rate;
 }
 
 .accountContainer .noAccountWrap{
@@ -106,27 +108,27 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 2.5rem;
+    padding-top: 2.5rem * @rate;
 }
 
 .accountContainer .noAccountWrap img{
-    height: 1.46rem;
-    width: 1.8rem;
+    height: 1.46rem * @rate;
+    width: 1.8rem * @rate;
 }
 
 .accountContainer .noAccountWrap span{
-    font-size: 0.3rem;
+    font-size: 0.3rem * @rate;
     color: #999;
     font-weight: 400;
-    line-height: 0.4rem;
-    margin-top: 0.36rem;
+    line-height: 0.4rem * @rate;
+    margin-top: 0.36rem * @rate;
 }
 
 .accountContainer .listItemWrap{
     width: 100%;
-    padding: 0 0.44rem;
+    padding: 0 0.44rem * @rate;
     flex: 1;
-    height: 13.5rem;
+    height: 13.5rem * @rate;
     overflow-x: hidden;
 	overflow-y: scroll;
 }
@@ -139,37 +141,37 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    border-bottom: 0.02rem solid #f0f0f0;
-    padding: 0.34rem 0;
+    border-bottom: 0.02rem * @rate solid #f0f0f0;
+    padding: 0.34rem * @rate 0;
 }
 
 
 .accountContainer .listItemWrap .itemWrap .leftContent .companyName{
-    font-size: 0.32rem;
+    font-size: 0.32rem * @rate;
     color: #4A4A4A;
     font-weight: 400;
-    line-height: 0.44rem;
-    width: 3.2rem;
+    line-height: 0.44rem * @rate;
+    width: 3.2rem * @rate;
 }
 
 .accountContainer .listItemWrap .itemWrap .leftContent .incomeType{
-    font-size: 0.24rem;
+    font-size: 0.24rem * @rate;
     color: #4A4A4A;
     font-weight: 400;
-    line-height: 0.34rem;
-    margin: 0.08rem 0;
+    line-height: 0.34rem * @rate;
+    margin: 0.08rem * @rate 0;
 }
 
 .accountContainer .listItemWrap .itemWrap .leftContent .incomeDate{
-    font-size: 0.24rem;
+    font-size: 0.24rem * @rate;
     color: #999;
     font-weight: 400;
-    line-height: 0.34rem;
+    line-height: 0.34rem * @rate;
 }
 
 .accountContainer .listItemWrap .itemWrap .rightContent{
-    font-size: 0.4rem;
+    font-size: 0.4rem * @rate;
     color: #333;
     font-weight: bold;
-    line-height: 0.48rem;
+    line-height: 0.48rem * @rate;
 }

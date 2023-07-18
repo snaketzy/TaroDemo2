@@ -5,7 +5,8 @@ export default defineAppConfig({
     'pages/privacy/PrivacyAgree',
     'pages/privacy/RegisterProtocol',
     'pages/login/Login',
-    'pages/real-name/MobileValid'
+    'pages/real-name/MobileValid',
+    'pages/account/AccountList'
   ],
   window: {
     backgroundTextStyle: 'light',
