@@ -12,7 +12,7 @@ export default class RegisterProtocol extends Component<PropsWithChildren > {
         return (
             <div>
                 <Head title='用户注册协议' parent={this} isHideBack={false} />
-                <div className="container">
+                <div className="register-protocol-container">
                     <div className="title">用户注册协议</div>
                     <div className="describe">本协议是您（以下简称“用户”）与【工薪记】网站（以下简称“本站”，网址：【www.gongxinji.com】）所有者及其关联公司（以下简称为“【微知】”）之间就本站服务相关事宜所订立的契约，请用户仔细阅读本注册协议，在点击“同意”按钮后，本协议即构成对双方有约束力的法律文件。</div>
                     <div className="title">第1条 本站服务条款的确认和接纳</div>

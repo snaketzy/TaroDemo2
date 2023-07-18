@@ -193,19 +193,19 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
   /**余额明细 */
   toBalance = () => {
     var urlHash = getUrlHash();
-    Taro.navigateTo({url:`/balancelist?${urlHash}`});
+    Taro.navigateTo({url:`balancelist?${urlHash}`});
   }
 
   /**银行卡列表 */
   public toBankList = () => {
       var urlHash = getUrlHash();
-      Taro.navigateTo({url:`/bindbank?${urlHash}`});
+      Taro.navigateTo({url:`bindbank?${urlHash}`});
   }
 
   /**合同列表 */
   public toContract = () => {
       var urlHash = getUrlHash();
-      Taro.navigateTo({url:`/contractcountlist?${urlHash}`});
+      Taro.navigateTo({url:`contractcountlist?${urlHash}`});
   };
 
    /**设置支付密码 */
@@ -233,13 +233,13 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
     var urlHash = getUrlHash();
 
     if (result.identityStatus == 0) {
-        Taro.navigateTo({url:`/realname?${urlHash}`});
+        Taro.navigateTo({url:`realname?${urlHash}`});
     }
     else if (result.identityStatus == 1) {
-      Taro.navigateTo({url:`/idcardrealname?${urlHash}`});
+      Taro.navigateTo({url:`idcardrealname?${urlHash}`});
 
     } else {
-      Taro.navigateTo({url:`/realnameFinish?${urlHash}&name=${result.realName}&cardNo=${result.identityNumber}`});
+      Taro.navigateTo({url:`realnameFinish?${urlHash}&name=${result.realName}&cardNo=${result.identityNumber}`});
     }
   }
 
@@ -248,20 +248,20 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
     const { result } = this.state;
     if (result.mobile) {
         var urlHash = getUrlHash();
-        Taro.navigateTo({url:`/changeMobilesure?${urlHash}&mobile=${result.mobile}`});
+        Taro.navigateTo({url:`changeMobilesure?${urlHash}&mobile=${result.mobile}`});
     }
   }
 
   /**任务列表 */
   toTask = () => {
     var urlHash = getUrlHash();
-    Taro.navigateTo({url:`/tasklist?${urlHash}`});
+    Taro.navigateTo({url:`tasklist?${urlHash}`});
   }
 
   /**账单列表 */
   toAccount = () => {
       var urlHash = getUrlHash();
-      Taro.navigateTo({url:`/accountlist?${urlHash}`});
+      Taro.navigateTo({url:`accountlist?${urlHash}`});
   }
 
   /**提现 */
@@ -272,7 +272,7 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
   /** 去绑卡 */
   onOk = () => {
       var urlHash = getUrlHash();
-      Taro.navigateTo({url:`/addcard?${urlHash}`});
+      Taro.navigateTo({url:`addcard?${urlHash}`});
   }
 
   /**取消 */

@@ -4,7 +4,6 @@ import { DvaModel } from "../common/dvatypes";
 const commonModel = {
     reducers: {
         updateState(state: any, { payload }: any) {
-            debugger
             return {
                 ...state,
                 ...payload,

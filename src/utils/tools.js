@@ -137,6 +137,21 @@ const mobileSecret = (mobile) => {
     return '';
 }
 
+
+/**
+ * 是否为手机号
+ * Boolean
+ */
+
+const isMobile = (poneInput) => {
+    if (poneInput) {
+        if(poneInput.length==11 && poneInput.substr(0, 1)==1){
+            return true;
+        }
+    }
+    return false;
+}
+
 /**
  * 测试专用
  */
@@ -223,6 +238,7 @@ export {
     TestAccount,
     getUrlHash,
     mobileSecret,
+    isMobile,
     ScalarHeight,
     bankCardNoWithFour,
     getUrlPath,

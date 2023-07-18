@@ -3,7 +3,9 @@ export default defineAppConfig({
     'pages/index/Index',
     'pages/main/Index',
     'pages/privacy/PrivacyAgree',
-    'pages/privacy/RegisterProtocol'
+    'pages/privacy/RegisterProtocol',
+    'pages/login/Login',
+    'pages/real-name/MobileValid'
   ],
   window: {
     backgroundTextStyle: 'light',

@@ -9,7 +9,7 @@ export default class PrivacyAgree extends Component<PropsWithChildren> {
         return (
             <div>
                 <Head title='用户隐私政策' parent={this} isHideBack={false} />
-                <div className="container">
+                <div className="privacy-agree-container">
                     <div className="title">
                         本版本发布日期：2020年01月14日<br />
                     生效日期：2020年01月14日

@@ -1,28 +1,52 @@
-import React, { Component } from 'react';
-import style from './mobileValid.less';
-import { Images } from '../../utils/images';
+import React, { Component, PropsWithChildren } from 'react';
 import Head from '../../components/Header'
 import Toast from '../../components/Toast'
-import Api from '../../Api/api';
-import { getUrlHash, getUrlAllParam, mobileSecret } from '../../utils/tools';
-import { isMobile } from '../../utils/regexValid'
+import * as ApiCommon from "../../services/common";
+import * as Api from "../../services/realname";
+import { getUrlHash, getUrlAllParam, mobileSecret, isMobile } from '../../utils/tools';
+import Taro from '@tarojs/taro';
+import { connect } from "react-redux";
+import { ApplicationState } from 'src/models';
+import './MobileValid.less';
 
 let setTimeoutFun;
 
 let countdown = 60;
 
-export default class mobileValidPage extends Component {
-    constructor(props, context) {
-        super(props, context);
+interface OwnState {
+    [x:string]: any;
+    phone:string;
+    smscode: string;
+    getCodeText: string;
+    /**验证码按钮是否可以点击 */
+    isSmsCodeClick: boolean;
+    /**是否点击过获取验证码按钮 false未点击过 true已经点击过 */
+    isClickedGetCheckCode: boolean;
+    /**1验证手机号  2 换绑手机号 */
+    pageType: number;
+    data: any;
+
+  }
+
+@connect(({ appState ,realNameState }: ApplicationState) => {
+    return ({
+      appState,
+      realNameState
+    })
+  })
+
+export default class mobileValidPage extends Component<PropsWithChildren, OwnState> {
+    constructor(props) {
+        super(props);
         this.state = {
             phone: '',
             smscode: '',
             getCodeText: '获取验证码',
-            isSmsCodeClick: true, //验证码按钮是否可以点击
-            pageType: 1, //1验证手机号  2 换绑手机号
+            isSmsCodeClick: true, 
+            pageType: 1, 
             companyId: '',
             data: {},
-            isClickedGetCheckCode: false, // 是否点击过获取验证码按钮 false未点击过 true已经点击过
+            isClickedGetCheckCode: false
         }
     }
 
@@ -30,8 +54,8 @@ export default class mobileValidPage extends Component {
         localStorage.setItem('time', '');
         localStorage.setItem('selectDate', '');
         localStorage.setItem('selectDateWithoutText', '');
-        localStorage.setItem('openId', getUrlAllParam().openId);
-        localStorage.setItem('clientId', getUrlAllParam().clientId);
+        localStorage.setItem('openId', getUrlAllParam()!.openId);
+        localStorage.setItem('clientId', getUrlAllParam()!.clientId);
         localStorage.setItem('urlParas', getUrlHash());
         localStorage.setItem('state','');
         this.getPersonStatus();
@@ -65,25 +89,25 @@ export default class mobileValidPage extends Component {
         }
         if (data.identityStatus == 0) {
             // 去实名 二要素加身份证上传
-            this.props.history.push(`/realname?${urlHash}`);
+            Taro.navigateTo({url:`realname?${urlHash}`})
             return;
         }
         if (data.identityStatus == 1) {
             //单独上传身份证
-            this.props.history.push(`/idcardrealname?${urlHash}&name=${data.realName}`)
+            Taro.navigateTo({url:`idcardrealname?${urlHash}&name=${data.realName}`})
             return;
         }
         if (data.contractSign == 0) {
             //去签约
-            this.props.history.push(`/sign?${urlHash}`);
+            Taro.navigateTo({url:`sign?${urlHash}`})
             return;
         }
         if (data.bindCard == 0) {
             //绑卡
-            this.props.history.push(`/addcard?${urlHash}&fromsource=1`)
+            Taro.navigateTo({url:`addcard?${urlHash}&fromsource=1`})
             return;
         }
-        this.props.history.push(`/main?${urlHash}`);
+        Taro.navigateTo({url:`main?${urlHash}`});
     };
 
     /**
@@ -127,15 +151,12 @@ export default class mobileValidPage extends Component {
         if (isMobile(phone)) {
             if (isSmsCodeClick) {
                 this.settime();
-                Api.getCheckCode({ mobile: phone }, {
+                ApiCommon.getCheckCode({ mobile: phone }, {
                     success: function (res) {
                         Toast.info('验证码发送成功');
                         that.setState({
                             isClickedGetCheckCode: true
                         });
-                    },
-                    fail: function (res) {
-                        Toast.info(res.msg);
                     }
                 })
 
@@ -173,22 +194,14 @@ export default class mobileValidPage extends Component {
             Toast.info('验证码已失效，请重新获取');
             return;
         }
-        Toast.loading('提交中...');
-        Api.verifyCode({ mobile: phone, verifyCode: smscode, type: 2 }, {
+        ApiCommon.verifyCode({ mobile: phone, verifyCode: smscode, type: 2 }, {
             success: function (res) {
                 // 通知后台手机号验证成功
                 Api.login({ cid: data.companyId, mobile: phone }, {
                     success: function () {
-                        Toast.hide();
                         that.navigateTo({ ...data, register: 1 });
-                    },
-                    fail: function (res) {
-                        Toast.info(res.msg);
                     }
                 });
-            },
-            fail: function (res) {
-                Toast.info(res.msg);
             }
         })
 
@@ -198,58 +211,39 @@ export default class mobileValidPage extends Component {
         window.location.href = `tel:4008209911`;
     }
 
-
     render() {
         return (
-            <div className={style.wrapStyle}>
+            <div className="wrapStyle">
                 <div>
                     <Head title='手机号验证1' parent={this} isHideBack={true}/>
-                    {/* {
-                        (this.state.pageType == 1) && (
-                            <div className={style.topTitleContainer}>
-                                <div className={style.topTitle}> <img src={Images.icon_tanhao} />为了保障您的收入及时发放，需要再次验证您的信息</div>
-                            </div>
-                        )
-                    }
-                    {
-                        (this.state.pageType == 2) && (
-                            <div className={style.topInfo}>
-                                <div className={style.infoWrap}>
-                                    <img src={Images.icon_info} className={style.iconInfo} />
-                                    您正在修改账号158*****759的绑定手机，请填写完整手机号码并输入短信验证码，验证通过后账号158*****759的绑定手机将变更为您当前使用的手机号码
-                            </div>
-                            </div>
-                        )
-                    } */}
-
-                    <div className={style.formBody}>
-                        <div className={style.group_item}>
-                            <div className={style.title}><span>手</span><span>机</span><span>号</span></div>
-                            <div className={`${style.input} ${style.inputphone}`}>
-                                <input type="text" placeholder="请输入手机号" disabled value={mobileSecret(this.state.phone)} onChange={(e) => this.onChange(e, 'phone')} />
+                    <div className="formBody">
+                        <div className="group_item">
+                            <div className="title"><span>手</span><span>机</span><span>号</span></div>
+                            <div className="input inputphone">
+                                <input className='input-component' type="text" placeholder="请输入手机号" disabled value={mobileSecret(this.state.phone)} onChange={(e) => this.onChange(e, 'phone')} />
                             </div>
                         </div>
-                        <div className={style.group_item}>
-                            <div className={style.title}>
+                        <div className="group_item">
+                            <div className="title">
                                 <span>验</span>
                                 <span>证</span>
                                 <span>码</span>
                             </div>
-                            <div className={style.input}>
-                                <input type="tel" placeholder="请输入验证码" maxLength={4} onChange={(e) => this.onChange(e, 'smscode')} />
-                                <div className={style.smscodebody}>
-                                    <div className={style.line}></div>
-                                    <di className={style.smscode} onClick={this.requestCode}>{this.state.getCodeText}</di>
+                            <div className="input">
+                                <input className='input-component' type="tel" placeholder="请输入验证码" maxLength={4} onChange={(e) => this.onChange(e, 'smscode')} />
+                                <div className="smscodebody">
+                                    <div className="line"></div>
+                                    <div className="smscode" onClick={this.requestCode}>{this.state.getCodeText}</div>
                                 </div>
                             </div>
                         </div>
-                        <div className={style.message}>请注意来自【工薪记】的短信验证码</div>
+                        <div className="message">请注意来自【工薪记】的短信验证码</div>
                         <div>
-                            <div className={style.button} value="下一步" onClick={this.onSubmit}>下一步</div>
+                            <div className="button" data-value="下一步" onClick={this.onSubmit}>下一步</div>
                         </div>
                     </div>
                 </div>
-                <div className={style.bottomStyle}>手机号验证出现问题？<span className={style.contactCustomer} onClick={this.onCall}>点击联系客服</span></div>
+                <div className="bottomStyle">手机号验证出现问题？<span className="contactCustomer" onClick={this.onCall}>点击联系客服</span></div>
             </div>
         )
     }

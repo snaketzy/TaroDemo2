@@ -5,7 +5,7 @@ import { baseUrl, noConsole } from "../common/constants";
 interface OptionType {
   method: any;
   url: string;
-  data: any;
+  data?: any;
 }
 
 
@@ -25,7 +25,7 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
   return Taro.request({
     url: baseUrl + options.url,
     data: {
-      ...options.data,
+      ...options.data ? options.data : {},
       clientId,
       openId
     },
@@ -45,11 +45,13 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
         );
       }
       if (data.result !== 0) {
+
         Taro.showToast({
           title: `${data.detail}~`,
           icon: 'none',
           mask: true,
         });
+
         callback.fail && callback.fail()
         return;
       }
@@ -58,5 +60,11 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
     } else {
       throw new Error(`网络请求错误，状态码${statusCode}`);
     }
+  }).catch(e => {
+    Taro.showToast({
+      title: `${e.detail || "接口异常"}~`,
+      icon: 'none',
+      mask: true,
+    });
   });
 };

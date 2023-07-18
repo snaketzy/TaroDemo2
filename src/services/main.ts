@@ -11,5 +11,5 @@ const fetchWithdraw = (params, {success}) => fetchApi({method:"post", url:"/make
 
 export {
     getMainUserInfo,
-    fetchWithdraw
+    fetchWithdraw,
 }
