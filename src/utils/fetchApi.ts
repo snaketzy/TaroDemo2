@@ -56,7 +56,7 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
         return;
       }
       // return data;
-      callback.success(data)
+      callback.success(data.data)
     } else {
       throw new Error(`网络请求错误，状态码${statusCode}`);
     }

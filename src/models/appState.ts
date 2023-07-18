@@ -11,7 +11,7 @@ export interface AppState {
     selectBankInfo: any;
     /**用户信息 */
     userInfo: any;
-    /**颜色配置 */
+    /**主题配置 */
     themeConfig: any;
 }
 

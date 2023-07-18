@@ -30,5 +30,7 @@ babel.config.js
 ```
 13849025233
 
+后端的再次获取周期为 3m
+
 http://testweb.viphrm.com/gxjstandh5/#/login?token=eyJhbGciOiJIUzI1NiJ9.eyJjcmVhdGVkIjoxNTY3NTYyNzAyNzg0LCJleHAiOjE4Nzg2MDI3MDIsInVzZXJpZCI6IjI2MTE1Mjc3MyIsImp0aSI6IjI2MTE1Mjc3MyIsImNpZCI6IjI2MTE1Mjc3MyJ9.Sr7KwGdsOA2WYH4cqydtRTEpoX3zo8mvfQjuW97qlTM
 ```

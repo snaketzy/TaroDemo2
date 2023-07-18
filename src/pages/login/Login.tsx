@@ -24,7 +24,7 @@ interface OwnState {
 
 let setTimeoutFun;
 
-let countdown = 60;
+let countdown = 180;
 var bottomBtnHeight = (document.documentElement.clientHeight || document.body.clientHeight) - 60;
 
 @connect(({ appState ,loginState }: ApplicationState) => {
@@ -52,7 +52,7 @@ export default class Login extends Component<PropsWithChildren, OwnState> {
 
     componentWillUnmount() {
         clearTimeout(setTimeoutFun);
-        countdown = 60;
+        countdown = 180;
     }
 
     settime = () => {

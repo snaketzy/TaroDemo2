@@ -64,10 +64,15 @@ export default class mobileValidPage extends Component<PropsWithChildren, OwnSta
 
     // 获取颜色配置
     getColorConfig = () => {
+        const that = this;
         Api.colorConfig({}, {
             success: function (res) {
-                localStorage.removeItem('themeConfig');
-                localStorage.setItem('themeConfig', JSON.stringify(res));
+                that.props.dispatch({
+                    type: 'appState/updateState',
+                    payload: {
+                        themeConfig: res
+                    }
+                  })
             }
         });
     }
