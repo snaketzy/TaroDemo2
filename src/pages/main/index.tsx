@@ -122,7 +122,7 @@ export default class Index extends Component<PropsWithChildren, OwnState> {
     }
   }
 
-  /**体现 */
+  /**提现 */
   public fetchWithdraw = () => {
     const that = this;
     Api.fetchWithdraw({ returnUrl: `${SIGN_SUCCESS_PAGE}hassign` }, {
