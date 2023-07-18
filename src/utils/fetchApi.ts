@@ -21,6 +21,7 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
     );
   }
 
+  Taro.showLoading()
 
   return Taro.request({
     url: baseUrl + options.url,
@@ -36,6 +37,7 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
     },
     method: options.method.toUpperCase(),
   }).then(res => {
+    Taro.hideLoading()
     const { statusCode, data } = res;
     if (statusCode >= 200 && statusCode < 300) {
       if (!noConsole) {
@@ -61,6 +63,7 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
       throw new Error(`网络请求错误，状态码${statusCode}`);
     }
   }).catch(e => {
+    Taro.hideLoading()
     Taro.showToast({
       title: `${e.detail || "接口异常"}~`,
       icon: 'none',

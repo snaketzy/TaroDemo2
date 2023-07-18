@@ -86,9 +86,7 @@ class AccountList extends Component<PropsWithChildren, OwnState> {
       pageNo: pageNo+1,
       pageSize:20,
     };
-    if(pageNo == 0){
-      Taro.showLoading()
-    }
+    
     Api.getPersonalIncomesList(requestParam,{
       success: function (res) {
           if(res == null){
@@ -255,7 +253,7 @@ onItemClick = (item) => {
           }
        
         <DatePicker
-          theme='default'
+          theme='ios'
           value={this.state.time}
           isOpen={this.state.isOpen}
           onSelect={this.datepickerSelect}
