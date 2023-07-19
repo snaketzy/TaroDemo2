@@ -17,8 +17,14 @@ const colorConfig = (params, {success}) => fetchApi({method:"post",url:"/makerAp
 const login = (params, {success}) => fetchApi({method:"post", url: "/makerApi/person/bind", data: params}, {success})
 
 
+/**
+ * 实名认证
+ */
+const requestRealName = (params, {success}) => fetchApi({method:"post", url: "/makerApi/users/authenticate", data: params}, {success})
+
 export {
     requestPersonStatus,
     colorConfig,
-    login
+    login,
+    requestRealName
 }

@@ -1,33 +1,62 @@
-import React, { Component } from 'react';
-import axios from 'axios';
-import style from './index.less';
+import React, { Component,PropsWithChildren } from 'react';
+import './Index.less';
 import Head from '../../components/Header'
-import Toast from '../../components/Toast'
-import Api from '../../Api/api';
+import * as Api from "../../services/realname";
 import { getUrlHash, getUrlParam } from '../../utils/tools';
+import Taro from '@tarojs/taro';
 import { Images } from '../../utils/images';
+import { connect } from "react-redux";
+import { ApplicationState } from 'src/models';
 
 var bottomBtnHeight = (document.documentElement.clientHeight || document.body.clientHeight) - 90
+
+interface OwnState {
+    [x:string]: any;
+    name: any;
+    idCard: string;
+    isEditCard: boolean;
+    isEditName: boolean;
+    isCall: boolean;
+    telephone: string;
+    type1: boolean;
+    type2: boolean;
+    detailInfo: string;
+    img1: string;
+    img2: string;
+    IDCards1: {url: string;};
+    IDCards2: {url: string;};
+  }
+
+@connect(({ appState ,realNameState }: ApplicationState) => {
+    return ({
+      appState,
+      realNameState
+    })
+  })
 
 /**
  * 实名
  */
-export default class RealName extends Component {
-    state = {
-        name: '',// 姓名
-        idCard: '',// 身份证号码
-        isEditCard: true,
-        isEditName: true,
-        isCall: false,
-        telephone: '4008209911',
-        type1: false,
-        type2: false,
-        detailInfo: '',
-        img1: '',// 正面
-        img2: '',// 反面
-        IDCards1: { url: '' },// 正面obj
-        IDCards2: { url: '' }// 反面obj
+export default class RealName extends Component<PropsWithChildren,OwnState> {
+    constructor(props) {
+        super(props);
+        this.state = {
+            name: '',// 姓名
+            idCard: '',// 身份证号码
+            isEditCard: true,
+            isEditName: true,
+            isCall: false,
+            telephone: '4008209911',
+            type1: false,
+            type2: false,
+            detailInfo: '',
+            img1: '',// 正面
+            img2: '',// 反面
+            IDCards1: { url: '' },// 正面obj
+            IDCards2: { url: '' }// 反面obj
+        }
     }
+    
 
     compressImage = (file, success, error) => {
         console.log(`原图${(file.size / 1024).toFixed(2)}kb`);
@@ -38,7 +67,7 @@ export default class RealName extends Component {
         const name = file.name; //文件名
         const reader = new FileReader();
         reader.readAsDataURL(file);
-        reader.onload = (e) => {
+        reader.onload = (e: any) => {
             const src = e.target.result;
             const img = new Image();
             img.src = src;
@@ -114,7 +143,7 @@ export default class RealName extends Component {
         var imgFile = e.target.files[0];
 
         if (imgFile.size <= 0 || imgFile == undefined) return;
-        Toast.loading('上传中...');
+        Taro.showLoading({title:"上传中..."})
         this.compressImage(imgFile, function (file) {
             var formdata = new FormData();
             formdata.append('file', file, file.name);
@@ -129,7 +158,7 @@ export default class RealName extends Component {
             axios.post(`/filemanager/picupload.jsx`, formdata, config)
                 //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
                 .then(function (response) {
-                    Toast.hide();
+                    Taro.hideLoading();
                     if (response.data.result == 0) {
                         that.setState({
                             [index]: response.data.data.url
@@ -146,7 +175,7 @@ export default class RealName extends Component {
 
                     }
                 }).catch(function () {
-                    Toast.hide();
+                    Taro.hideLoading();
                 });;
 
 
@@ -174,29 +203,28 @@ export default class RealName extends Component {
     onSubmit = () => {
         var that = this;
         if (this.state.name.trim() == '') {
-            Toast.info('请输入姓名');
+            Taro.showToast({ title:"请输入姓名"})
             return;
         }
         if (this.state.idCard.trim() == '') {
-            Toast.info('请输入身份证号');
+            Taro.showToast({ title:"请输入身份证号"})
             return;
         }
         if (this.state.idCard.replace(/\s+/g, "").length != 15 && this.state.idCard.replace(/\s+/g, "").length != 18) {
-            Toast.info('请输入正确身份证号');
+            Taro.showToast({ title:"请输入正确身份证号"})
             return;
         }
         if (this.state.IDCards1.url == '') {
-            Toast.info('请上传身份证照片');
+            Taro.showToast({ title:"请上传身份证照片"})
             return;
         }
         if (this.state.IDCards2.url == '') {
-            Toast.info('请上传身份证照片');
+            Taro.showToast({ title:"请上传身份证照片"})
             return;
         }
         this.setState({
             detailInfo: ''
         });
-        Toast.loading();
         Api.requestRealName({
             cid: localStorage.getItem('companyId'),
             certNo: this.state.idCard.replace(/\s+/g, "").toUpperCase(),
@@ -206,14 +234,13 @@ export default class RealName extends Component {
             forceCheckImg: 1
         }, {
             success: function (data) {
-                Toast.info('实名认证成功');
+                Taro.showToast({title: '实名认证成功', icon:"none", mask: true);
                 that.getPersonStatus();
             },
             info: function (res) {
                 that.setState({
                     detailInfo: res
                 });
-                Toast.hide();
             }
         });
     }
@@ -242,7 +269,6 @@ export default class RealName extends Component {
                     isEditName: data.realName != null,
                     detailInfo: ''
                 });
-                Toast.hide();
                 that.navigateTo(data);
             }
         });
@@ -256,20 +282,20 @@ export default class RealName extends Component {
         }
         if (data.identityStatus == 1) {
             //单独上传身份证
-            this.props.history.push(`/idcardrealname?${urlHash}&name=${data.realName}`)
+            Taro.navigateTo({url: `idcardrealname?${urlHash}&name=${data.realName}`})
             return;
         }
         if (data.contractSign == 0) {
             //去签约
-            this.props.history.push(`/sign?${urlHash}`);
+            Taro.navigateTo({url: `sign?${urlHash}`});
             return;
         }
         if (data.bindCard == 0) {
             //绑卡
-            this.props.history.push(`/addcard?${urlHash}&fromsource=1`)
+            Taro.navigateTo({url: `addcard?${urlHash}&fromsource=1`})
             return;
         }
-        this.props.history.push(`/main?${urlHash}`);
+        Taro.navigateTo({url:`main?${urlHash}`});
     };
 
 
@@ -308,69 +334,69 @@ export default class RealName extends Component {
         document.body.style.backgroundColor = '#fff';
         const { img1, img2 } = this.state;
         return (
-            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className='real-name' style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
                     {/* <Head title='实名认证' parent={this} isShowLine={false} /> */}
-                    <div className={style.title}>实名认证</div>
-                    <div className={style.formBody} >
-                        <div className={style.group_item}>
-                            <div className={style.title}><span>姓</span><span>名</span></div>
-                            <div className={style.input}>
+                    <div className="title">实名认证</div>
+                    <div className="formBody" >
+                        <div className="group_item">
+                            <div className="title"><span>姓</span><span>名</span></div>
+                            <div className="input">
                                 <input type="text" placeholder="请输入真实姓名" value={this.state.name} disabled={this.state.isEditName} onChange={(e) => this.onChange(e, 'name')} />
                             </div>
                         </div>
-                        <div className={style.group_item}>
-                            <div className={style.title}>
+                        <div className="group_item">
+                            <div className="title">
                                 <span>身</span>
                                 <span>份</span>
                                 <span>证</span>
                                 <span>号</span>
                             </div>
-                            <div className={style.input}>
-                                <input type="text" placeholder="请输入身份证号" value={this.state.idCard} disabled={this.state.isEditCard} onChange={(e) => this.onChange(e, 'idCard')} />
+                            <div className="input">
+                                <input className='input-component' type="text" placeholder="请输入身份证号" value={this.state.idCard} disabled={this.state.isEditCard} onChange={(e) => this.onChange(e, 'idCard')} />
                             </div>
                         </div>
-                        {this.state.detailInfo != '' && <div className={style.warnTip}>
+                        {this.state.detailInfo != '' && <div className="warnTip">
                             {this.state.detailInfo}
                         </div>
                         }
-                        <div className={style.space}></div>
-                        <div className={style.identityCard}>
-                            <div className={style.identityCardText} style={{ marginTop: '0.44rem' }}>请上传身份证照片（必填）</div>
-                            <div className={style.imgIdCard}>
-                                <div className={style.imgIdCardView}>
-                                    <div className={style.imgIdCard1} style={{ position: 'relative', marginTop: '0.4rem' }}>
-                                        <input className={style.uploadStyle} type='file' accept='image/*' onClick={(event) => { event.target.value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
+                        <div className="space"></div>
+                        <div className="identityCard">
+                            <div className="identityCardText" style={{ marginTop: '0.44rem' }}>请上传身份证照片（必填）</div>
+                            <div className="imgIdCard">
+                                <div className="imgIdCardView">
+                                    <div className="imgIdCard1" style={{ position: 'relative', marginTop: '0.4rem' }}>
+                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
                                         <img src={img1 == '' ? Images.idcard1 : img1} />
                                         {img1 != '' && <div onClick={() => this.onDeleteImg(1)}>
-                                            <img className={style.deleteupload} src={Images.icon_deleteupload} />
+                                            <img className="deleteupload" src={Images.icon_deleteupload} />
                                         </div>}
 
                                     </div>
-                                    <div className={style.imgIdCard2} style={{ position: 'relative', marginTop: '0.4rem' }}>
-                                        <input className={style.uploadStyle} type='file' accept='image/*' onClick={(event) => { event.target.value = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
+                                    <div className="imgIdCard2" style={{ position: 'relative', marginTop: '0.4rem' }}>
+                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any) = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
                                         <img src={img2 == '' ? Images.idcard2 : img2} />
                                         {img2 != '' && <div onClick={() => this.onDeleteImg(2)}>
-                                            <img className={style.deleteupload} src={Images.icon_deleteupload} />
+                                            <img className="deleteupload" src={Images.icon_deleteupload} />
                                         </div>}
 
                                     </div>
                                 </div>
-                                <div className={style.attentionText}><img src={Images.attention} /><div>注意事项</div></div>
-                                <div className={style.example}>
-                                    <div className={style.idcardexampleWrap}>
+                                <div className="attentionText"><img src={Images.attention} /><div>注意事项</div></div>
+                                <div className="example">
+                                    <div className="idcardexampleWrap">
                                         <img src={Images.idcardexample1} />
                                         <span>标准</span>
                                     </div>
-                                    <div className={style.idcardexampleWrap}>
+                                    <div className="idcardexampleWrap">
                                         <img src={Images.idcardexample2} />
                                         <span>边框缺失</span>
                                     </div>
-                                    <div className={style.idcardexampleWrap}>
+                                    <div className="idcardexampleWrap">
                                         <img src={Images.idcardexample3} />
                                         <span>照片模糊</span>
                                     </div>
-                                    <div className={style.idcardexampleWrap}>
+                                    <div className="idcardexampleWrap">
                                         <img src={Images.idcardexample4} />
                                         <span>闪光强烈</span>
                                     </div>
@@ -380,11 +406,11 @@ export default class RealName extends Component {
                     </div>
 
                 </div>
-                <div className={style.bottom}>
-                    <div className={style.bottomDiv}>
-                        <div className={style.button} value="认证" onClick={this.onSubmit}>认证</div>
+                <div className="bottom">
+                    <div className="bottomDiv">
+                        <div className="button" data-value="认证" onClick={this.onSubmit}>认证</div>
                     </div>
-                    <div className={style.bottomStyle}>实名认证出现问题？<span className={style.contactCustomer} onClick={this.onCall}>点击联系客服</span></div>
+                    <div className="bottomStyle">实名认证出现问题？<span className="contactCustomer" onClick={this.onCall}>点击联系客服</span></div>
                 </div>
 
             </div>

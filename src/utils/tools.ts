@@ -34,7 +34,7 @@ const getUrlParam = (name) => {
  * {}
  */
 
-const getUrlAllParam = () => {
+const getUrlAllParam = (): any => {
     let url = decodeURIComponent(window.location.href);
     let data = url.split("?");
     if (!data[1]) {

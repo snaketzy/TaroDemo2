@@ -50,12 +50,13 @@ http://192.168.3.254:10086/#/main?openId=108612369.eyJhbGciOiJIUzI1NiJ9.eyJhcHBp
 <Route path="/payagreement" component={payArgeement} />
 <Route path="/emptypage" component={EmptyPage} />
 <Route path="/operatecomplete" component={OperateComplete} />
-done
+//done
 <Route path="/mobilevalid" component={MobileValid} /> 
 <Route path="/balancelist" component={BalanceList} />
 <Route path="/balancedetail" component={BalanceDetail} />
-done
+//done
 <Route path="/main" component={Main} /> 
+// doing
 <Route path="/realnameFinish" component={RealNameFinish} />
 <Route path="/contractcountlist" component={ContractCountList} />
 <Route path="/changeMobile" component={ChangeMobile} />
@@ -63,7 +64,7 @@ done
 <Route path="/contractlist" exact component={ContractList} />
 <Route path="/contractagreement" component={AgreementDetail} />
 <Route path="/contractdetail" exact component={ContractDetail} />
-done
+//done
 <Route path="/accountlist" component={AccountList} />
 <Route path="/settingpwd" component={SettingPwd} />
 <Route path="/settingpwdinput" component={SettingPwdInput} />
@@ -75,7 +76,7 @@ done
 <Route path="/selectbindbank" component={SelectBindBank} />
 <Route path="/bindfail" component={BindFail} />
 <Route path="/idcardrealname" component={IdcardRealName} />
-done
+//done
 <Route path="/login" component={Login} />
 <Route path="/tasklist" component={TaskList} />
 <Route path="/taskdetail" component={TaskDetail} />
@@ -83,8 +84,8 @@ done
 <Route path="/associatedtasksList" component={AssociatedTasksList} />
 <Route path="/tasktaxationdetail" component={TaskTaxationDetail} />
 <Route path="/hassign" component={SignContractSuccess} />
-done
+//done
 <Route path="/registerprotocol" component={RegisterProtocol} />
-done
+//done
 <Route path="/privacyagree" component={PrivacyAgree} />
 ```

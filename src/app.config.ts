@@ -6,6 +6,7 @@ export default defineAppConfig({
     'pages/privacy/RegisterProtocol',
     'pages/login/Login',
     'pages/real-name/MobileValid',
+    'pages/real-name/RealNameFinish',
     'pages/account/AccountList'
   ],
   window: {

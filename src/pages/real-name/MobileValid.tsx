@@ -218,37 +218,39 @@ export default class mobileValidPage extends Component<PropsWithChildren, OwnSta
 
     render() {
         return (
-            <div className="wrapStyle">
-                <div>
-                    <Head title='手机号验证1' parent={this} isHideBack={true}/>
-                    <div className="formBody">
-                        <div className="group_item">
-                            <div className="title"><span>手</span><span>机</span><span>号</span></div>
-                            <div className="input inputphone">
-                                <input className='input-component' type="text" placeholder="请输入手机号" disabled value={mobileSecret(this.state.phone)} onChange={(e) => this.onChange(e, 'phone')} />
-                            </div>
-                        </div>
-                        <div className="group_item">
-                            <div className="title">
-                                <span>验</span>
-                                <span>证</span>
-                                <span>码</span>
-                            </div>
-                            <div className="input">
-                                <input className='input-component' type="tel" placeholder="请输入验证码" maxLength={4} onChange={(e) => this.onChange(e, 'smscode')} />
-                                <div className="smscodebody">
-                                    <div className="line"></div>
-                                    <div className="smscode" onClick={this.requestCode}>{this.state.getCodeText}</div>
+            <div className='mobile-valid'>
+                <div className="wrapStyle">
+                    <div>
+                        <Head title='手机号验证1' parent={this} isHideBack={true}/>
+                        <div className="formBody">
+                            <div className="group_item">
+                                <div className="title"><span>手</span><span>机</span><span>号</span></div>
+                                <div className="input inputphone">
+                                    <input className='input-component' type="text" placeholder="请输入手机号" disabled value={mobileSecret(this.state.phone)} onChange={(e) => this.onChange(e, 'phone')} />
                                 </div>
                             </div>
-                        </div>
-                        <div className="message">请注意来自【工薪记】的短信验证码</div>
-                        <div>
-                            <div className="button" data-value="下一步" onClick={this.onSubmit}>下一步</div>
+                            <div className="group_item">
+                                <div className="title">
+                                    <span>验</span>
+                                    <span>证</span>
+                                    <span>码</span>
+                                </div>
+                                <div className="input">
+                                    <input className='input-component' type="tel" placeholder="请输入验证码" maxLength={4} onChange={(e) => this.onChange(e, 'smscode')} />
+                                    <div className="smscodebody">
+                                        <div className="line"></div>
+                                        <div className="smscode" onClick={this.requestCode}>{this.state.getCodeText}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="message">请注意来自【工薪记】的短信验证码</div>
+                            <div>
+                                <div className="button" data-value="下一步" onClick={this.onSubmit}>下一步</div>
+                            </div>
                         </div>
                     </div>
+                    <div className="bottomStyle">手机号验证出现问题？<span className="contactCustomer" onClick={this.onCall}>点击联系客服</span></div>
                 </div>
-                <div className="bottomStyle">手机号验证出现问题？<span className="contactCustomer" onClick={this.onCall}>点击联系客服</span></div>
             </div>
         )
     }

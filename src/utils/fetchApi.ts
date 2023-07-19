@@ -9,7 +9,7 @@ interface OptionType {
 }
 
 
-export default (options: OptionType, callback: {success:any, fail?:any}) => {
+export default (options: OptionType, callback: {success:any, fail?:any, info?: any}) => {
   let openId = localStorage.getItem('openId');
   let clientId = localStorage.getItem('clientId');
 
@@ -48,19 +48,19 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
           res.data
         );
       }
-      if (data.result !== 0) {
-
+      if(data.result === 0) {
+        callback.success(data.data)
+      } else if(data.result === 5001) {
+        callback.info && callback.info(data.data)
+      } else {
         Taro.showToast({
           title: `${data.detail}~`,
           icon: 'none',
           mask: true,
         });
-
         callback.fail && callback.fail()
-        return;
+        // return;
       }
-      // return data;
-      callback.success(data.data)
     } else {
       throw new Error(`网络请求错误，状态码${statusCode}`);
     }
