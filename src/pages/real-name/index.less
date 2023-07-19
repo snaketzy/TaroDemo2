@@ -6,18 +6,18 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 0.4rem 0.4rem;
+        padding: 0.4rem * @rate 0.4rem * @rate;
         background: white;
         .group_item {
             width: 100%;
             display: flex;
             flex-direction: row;
-            height: 1.16rem;
+            height: 1.16rem * @rate;
             align-items: center;
-            border-bottom: 0.02rem solid #f5f5f9;
+            border-bottom: 0.02rem * @rate solid #f5f5f9;
             .title{
-                width: 1.3rem;
-                font-size: 0.3rem;
+                width: 1.3rem * @rate;
+                font-size: 0.3rem * @rate;
                 color: #333333;
                 display: flex;
                 justify-content: space-between;
@@ -25,21 +25,21 @@
             .input{
                 display: flex;
                 justify-content: center;
-                width: 5rem;
+                width: 5rem * @rate;
                 height: 90%;
                 .input-component{
                     width: 100%;
-                    font-size: 0.3rem;
+                    font-size: 0.3rem * @rate;
                     color: #333333;
                     border: none;
-                    padding-left: 0.4rem;
+                    padding-left: 0.4rem * @rate;
                     outline: none;
                     background-color: #fff;
                 }
                 .input-component::-webkit-input-placeholder{
                     color: #ccc;  
                     font-weight: 200;
-                    font-size: 0.3rem;
+                    font-size: 0.3rem * @rate;
                 }
                 .input-component::-moz-placeholder{
                     color: #ccc;  
@@ -51,19 +51,19 @@
         }
         .space{
             width: 100%;
-            height: 0.2rem;
+            height: 0.2rem * @rate;
             background-color: #F2F2F2;
             position: absolute;
             left: 0;
-            top: 3.6rem;
+            top: 3.6rem * @rate;
         }
         .identityCard {
             .identityCardText{
                 color: #333;
-                font-size: 0.28rem;
+                font-size: 0.28rem * @rate;
                 font-weight:500;
-                line-height:0.4rem;
-                margin-top: 0.34rem;
+                line-height:0.4rem * @rate;
+                margin-top: 0.44rem * @rate;
             }
             .imgIdCard{
                 display: flex;
@@ -79,29 +79,31 @@
                         display: flex;
                         flex-direction: column;
                         align-items: center;
+                        margin-top: 0.4rem * @rate;
                     }
                     .imgIdCard2{
                         display: flex;
                         flex-direction: column;
                         align-items: center;
+                        margin-top: 0.4rem * @rate;
                     }
                     .deleteupload{
-                        width: 1.28rem;
-                        height: 0.48rem;
-                        margin-top: 0.16rem;
+                        width: 1.28rem * @rate;
+                        height: 0.48rem * @rate;
+                        margin-top: 0.16rem * @rate;
                     }
                 }
                 .attentionText{
                     color: #0082FF;
-                    font-size: 0.24rem;
+                    font-size: 0.24rem * @rate;
                     display: flex;
                     align-items: center;
-                    margin-top: 0.3rem;
+                    margin-top: 0.3rem * @rate;
                     img{
-                        width: 0.24rem;
-                        height: 0.24rem;
+                        width: 0.24rem * @rate;
+                        height: 0.24rem * @rate;
                         // margin-top: 0;
-                        margin-right: 0.12rem;
+                        margin-right: 0.12rem * @rate;
                     }
                 }
                 .example{
@@ -115,43 +117,43 @@
                         align-items: center;
                         span{
                             color: #999;
-                            font-size: 0.24rem;
+                            font-size: 0.24rem * @rate;
                             font-weight:400;
-                            line-height:0.34rem;
-                            margin-top: 0.12rem;
+                            line-height:0.34rem * @rate;
+                            margin-top: 0.12rem * @rate;
                         }
                     }
                     img{
-                        width: 1.52rem;
-                        height: 1.3rem;
-                        margin-top: 0.16rem;
+                        width: 1.52rem * @rate;
+                        height: 1.3rem * @rate;
+                        margin-top: 0.16rem * @rate;
                     }
                 }
                 img{
-                    width: 3.12rem;
-                    height: 2rem;
+                    width: 3.12rem * @rate;
+                    height: 2rem * @rate;
                 }
             }
         }
         .btnWrap {
             .problem{
                 color: #333;
-                font-size: 0.28rem;
+                font-size: 0.28rem * @rate;
                 font-weight:400;
-                line-height:0.4rem;
-                margin-top: 0.3rem;
-                margin-bottom: 0.3rem;
+                line-height:0.4rem * @rate;
+                margin-top: 0.3rem * @rate;
+                margin-bottom: 0.3rem * @rate;
                 span{
                     color: #0082FF;
-                    font-size: 0.28rem;
+                    font-size: 0.28rem * @rate;
                 }
             }
         }
     }
     .title{
         width: 100%;
-        height: 0.92rem;
-        font-size: 0.34rem;
+        height: 0.92rem * @rate;
+        font-size: 0.34rem * @rate;
         color: #333;
         font-weight: 400;
         display: flex;
@@ -160,16 +162,16 @@
         align-items: center;
     }
     .warnTip{
-        width: 5.98rem;
-        border: 0.02rem solid #FEC4BA;
+        width: 5.98rem * @rate;
+        border: 0.02rem * @rate solid #FEC4BA;
         background-color: #FEF6E9;
-        border-radius: 0.1rem;
-        padding: 0.18rem 0.36rem;
+        border-radius: 0.1rem * @rate;
+        padding: 0.18rem * @rate 0.36rem * @rate;
         color: #FF0000;
-        font-size:0.24rem;
+        font-size:0.24rem * @rate;
         font-weight:400; 
-        line-height:0.34rem;
-        margin-top: 0.3rem;
+        line-height:0.34rem * @rate;
+        margin-top: 0.3rem * @rate;
     }
 }
 
@@ -179,16 +181,16 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 3.12rem;
-    height: 2rem;
+    width: 3.12rem * @rate;
+    height: 2rem * @rate;
     z-index: 9999;
 }
 
 .rephotographWrap{
-    width: 3.12rem;
-    height: 2rem;
+    width: 3.12rem * @rate;
+    height: 2rem * @rate;
     background: rgba(0,0,0,0.2);
-    border-radius: 0.12rem;
+    border-radius: 0.12rem * @rate;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -198,41 +200,41 @@
     top: 0;
     z-index: 2;
     img{
-        width: 0.8rem!important;
-        height: 0.8rem!important;
+        width: 0.8rem * @rate!important;
+        height: 0.8rem * @rate!important;
     }
     .rephotographText{
-        font-size:0.28rem;
+        font-size:0.28rem * @rate;
         font-weight:600;
         color:#fff;
-        line-height:0.4rem;
-        margin-top: 0.24rem;
+        line-height:0.4rem * @rate;
+        margin-top: 0.24rem * @rate;
     }
 }
 .bottom{
-    height: 1.8rem;
+    height: 1.8rem * @rate;
     display: flex;
-    width: 7.5rem;
+    width: 7.5rem * @rate;
     flex-direction: column;
     align-items: center;
     background-color: white;
-    margin-top: 2rem;
+    margin-top: 2rem * @rate;
     .bottomDiv{
         width: 100%;
         display: flex;
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        height: 0.8rem;
-        padding: 0 0.4rem;
-        margin-top: 0.2rem;
+        height: 0.8rem * @rate;
+        padding: 0 0.4rem * @rate;
+        margin-top: 0.2rem * @rate;
         .button{
             width: 100%;
             height: 100%;
              background: #43A3FF;
-             font-size: 0.34rem;
+             font-size: 0.34rem * @rate;
              color: white;
-             border-radius: 0.44rem;
+             border-radius: 0.44rem * @rate;
              display: flex;
              align-items: center;
              justify-content: center;
@@ -240,13 +242,13 @@
     }
     .bottomStyle{
         color: #333333;
-        font-size: 0.28rem;
+        font-size: 0.28rem * @rate;
         width: 100%;
         text-align: center;
-        margin-top: 0.3rem;
+        margin-top: 0.3rem * @rate;
         .contactCustomer{
             color: #0082FF;
-            font-size: 0.28rem;
+            font-size: 0.28rem * @rate;
         }
     }
 }

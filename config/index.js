@@ -83,6 +83,7 @@ const config = {
         '/pages/privacy/PrivacyAgree': '/privacyagree',
         '/pages/privacy/RegisterProtocol': '/registerprotocol',
         '/pages/login/Login': '/login',
+        '/pages/real-name/Index': '/realname',
         '/pages/real-name/MobileValid': '/mobilevalid',
         '/pages/real-name/RealNameFinish': '/realnamefinish',
         '/pages/account/AccountList': '/accountlist'

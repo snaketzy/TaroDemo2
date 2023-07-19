@@ -58,6 +58,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
     }
     
 
+    /**压缩图片 */
     compressImage = (file, success, error) => {
         console.log(`原图${(file.size / 1024).toFixed(2)}kb`);
         //小于1M不用压缩
@@ -110,7 +111,6 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                     if (newSize < 500 * 1024) {
                         isEnd = true
                     }
-                   
                 }
                 // 返回base64转blob的值
                 console.log(`原图${(src.length / 1024).toFixed(2)}kb`, `新图${(base64.length / 1024).toFixed(2)}kb`);
@@ -124,6 +124,21 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                 }
                 file = new Blob([ab], { type: 'image/jpeg' });
                 file.name = name;
+
+                /**获取canvas的filePatch */
+                Taro.canvasToTempFilePath({
+                    canvasId: "canvas",
+                    width: w,
+                    height: h,
+                    success: (res: any) => {
+                        Taro.getImageInfo({
+                            src : res.tempFilePath ,
+                            success : (res)=>{
+                                console.log('压缩后的res',res)
+                            }
+                        })
+                    }
+                })
 
                 success(file);
             }
@@ -155,38 +170,45 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                 },
                 timeout: 30000,
             }
-            axios.post(`/filemanager/picupload.jsx`, formdata, config)
-                //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
-                .then(function (response) {
-                    Taro.hideLoading();
-                    if (response.data.result == 0) {
-                        that.setState({
-                            [index]: response.data.data.url
-                        });
-                        if (index == 'img1') {
-                            that.setState({
-                                IDCards1: response.data.data
-                            });
-                        } else {
-                            that.setState({
-                                IDCards2: response.data.data
-                            });
-                        }
+            // axios.post(`/makerApi/filemanager/picupload.jsx`, formdata, config)
+            //     //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
+            //     .then(function (response) {
+            //         Taro.hideLoading();
+            //         if (response.data.result == 0) {
+            //             that.setState({
+            //                 [index]: response.data.data.url
+            //             });
+            //             if (index == 'img1') {
+            //                 that.setState({
+            //                     IDCards1: response.data.data
+            //                 });
+            //             } else {
+            //                 that.setState({
+            //                     IDCards2: response.data.data
+            //                 });
+            //             }
 
-                    }
-                }).catch(function () {
-                    Taro.hideLoading();
-                });;
-
+            //         }
+            //     }).catch(function () {
+            //         Taro.hideLoading();
+            //     });
+            debugger
+                // Taro.uploadFile({
+                //     url: "/makerApi/filemanager/picupload.jsx", //仅为示例，非真实的接口地址
+                //     ...config,
+                //     filePath: "",
+                //     name: 'file',
+                //     formData: formdata,
+                //     success (res){
+                //       const data = res.data
+                //       //do something
+                //     }
+                //   })
 
         }, function (e) {
 
         });
-
-
     }
-
-
 
     onChange = (e, key) => {
         // const value = e.target.value.replace(/\s+/g, "");
@@ -234,7 +256,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
             forceCheckImg: 1
         }, {
             success: function (data) {
-                Taro.showToast({title: '实名认证成功', icon:"none", mask: true);
+                Taro.showToast({title: '实名认证成功', icon:"none", mask: true});
                 that.getPersonStatus();
             },
             info: function (res) {
@@ -342,7 +364,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                         <div className="group_item">
                             <div className="title"><span>姓</span><span>名</span></div>
                             <div className="input">
-                                <input type="text" placeholder="请输入真实姓名" value={this.state.name} disabled={this.state.isEditName} onChange={(e) => this.onChange(e, 'name')} />
+                                <input className='input-component' type="text" placeholder="请输入真实姓名" value={this.state.name} disabled={this.state.isEditName} onChange={(e) => this.onChange(e, 'name')} />
                             </div>
                         </div>
                         <div className="group_item">
@@ -362,10 +384,10 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                         }
                         <div className="space"></div>
                         <div className="identityCard">
-                            <div className="identityCardText" style={{ marginTop: '0.44rem' }}>请上传身份证照片（必填）</div>
+                            <div className="identityCardText">请上传身份证照片（必填）</div>
                             <div className="imgIdCard">
                                 <div className="imgIdCardView">
-                                    <div className="imgIdCard1" style={{ position: 'relative', marginTop: '0.4rem' }}>
+                                    <div className="imgIdCard1" style={{ position: 'relative' }}>
                                         <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
                                         <img src={img1 == '' ? Images.idcard1 : img1} />
                                         {img1 != '' && <div onClick={() => this.onDeleteImg(1)}>
@@ -373,7 +395,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                                         </div>}
 
                                     </div>
-                                    <div className="imgIdCard2" style={{ position: 'relative', marginTop: '0.4rem' }}>
+                                    <div className="imgIdCard2" style={{ position: 'relative'}}>
                                         <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any) = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
                                         <img src={img2 == '' ? Images.idcard2 : img2} />
                                         {img2 != '' && <div onClick={() => this.onDeleteImg(2)}>
