@@ -21,7 +21,9 @@ export default (options: OptionType, callback: {success:any, fail?:any}) => {
     );
   }
 
-  Taro.showLoading()
+  Taro.showLoading({
+    title:"数据载入中..."
+  })
 
   return Taro.request({
     url: baseUrl + options.url,
