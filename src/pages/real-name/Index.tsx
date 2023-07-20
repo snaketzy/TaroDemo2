@@ -78,6 +78,8 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                 let quality = 1;
                 let isEnd = false;
                 let base64;
+
+                 
                 while (!isEnd) {
                     //const quality = ((500*1024)/file.size).toFixed(4);  //以500k为准算出压缩比
                     if (quality < 0.2) {
@@ -89,9 +91,10 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                         quality = quality - 0.1;
                     }
 
-                    //生成canvas
+                    // 生成canvas
                     const canvas = document.createElement('canvas');
                     const ctx = canvas.getContext('2d');
+                   
                     // 创建属性节点
                     const anw = document.createAttribute("width");
                     anw.nodeValue = w;
@@ -105,6 +108,8 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                     ctx.fillRect(0, 0, w, h);
 
                     ctx.drawImage(img, 0, 0, w, h);
+                    
+                   
                     // quality值越小，所绘制出的图像越模糊
                     base64 = canvas.toDataURL('image/jpeg', quality); //图片格式jpeg或webp可以选0-1质量区间
                     let newSize = base64.length;
@@ -112,6 +117,8 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                         isEnd = true
                     }
                 }
+                
+
                 // 返回base64转blob的值
                 console.log(`原图${(src.length / 1024).toFixed(2)}kb`, `新图${(base64.length / 1024).toFixed(2)}kb`);
                 //去掉url的头，并转换为byte
@@ -125,23 +132,9 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                 file = new Blob([ab], { type: 'image/jpeg' });
                 file.name = name;
 
-                /**获取canvas的filePatch */
-                Taro.canvasToTempFilePath({
-                    canvasId: "canvas",
-                    width: w,
-                    height: h,
-                    success: (res: any) => {
-                        Taro.getImageInfo({
-                            src : res.tempFilePath ,
-                            success : (res)=>{
-                                console.log('压缩后的res',res)
-                            }
-                        })
-                    }
-                })
-
                 success(file);
             }
+            
             img.onerror = (e) => {
                 error(e);
             }
@@ -151,6 +144,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
         }
 
     }
+
     // 上传图片
     onChangeIdCard = (e, index) => {
 
@@ -159,6 +153,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
 
         if (imgFile.size <= 0 || imgFile == undefined) return;
         Taro.showLoading({title:"上传中..."})
+            
         this.compressImage(imgFile, function (file) {
             var formdata = new FormData();
             formdata.append('file', file, file.name);
@@ -170,6 +165,8 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                 },
                 timeout: 30000,
             }
+
+            
             // axios.post(`/makerApi/filemanager/picupload.jsx`, formdata, config)
             //     //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
             //     .then(function (response) {
@@ -192,22 +189,21 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
             //     }).catch(function () {
             //         Taro.hideLoading();
             //     });
-            debugger
-                // Taro.uploadFile({
-                //     url: "/makerApi/filemanager/picupload.jsx", //仅为示例，非真实的接口地址
-                //     ...config,
-                //     filePath: "",
-                //     name: 'file',
-                //     formData: formdata,
-                //     success (res){
-                //       const data = res.data
-                //       //do something
-                //     }
-                //   })
-
         }, function (e) {
 
         });
+    }
+
+    /**压缩图片 */
+    public onCompressImage = (src: string, success: any) => {
+       Taro.compressImage({
+            src,
+            quality: 80,
+            success: (result: any) => {
+                debugger
+                success(result.tempFilePath)
+            }
+        })
     }
 
     onChange = (e, key) => {
@@ -317,7 +313,9 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
             Taro.navigateTo({url: `addcard?${urlHash}&fromsource=1`})
             return;
         }
-        Taro.navigateTo({url:`main?${urlHash}`});
+
+        // 临时禁用
+        // Taro.navigateTo({url:`main?${urlHash}`});
     };
 
 
@@ -388,7 +386,8 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
                             <div className="imgIdCard">
                                 <div className="imgIdCardView">
                                     <div className="imgIdCard1" style={{ position: 'relative' }}>
-                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
+                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} 
+                                            />
                                         <img src={img1 == '' ? Images.idcard1 : img1} />
                                         {img1 != '' && <div onClick={() => this.onDeleteImg(1)}>
                                             <img className="deleteupload" src={Images.icon_deleteupload} />
@@ -396,7 +395,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
 
                                     </div>
                                     <div className="imgIdCard2" style={{ position: 'relative'}}>
-                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any) = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
+                                        <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
                                         <img src={img2 == '' ? Images.idcard2 : img2} />
                                         {img2 != '' && <div onClick={() => this.onDeleteImg(2)}>
                                             <img className="deleteupload" src={Images.icon_deleteupload} />
