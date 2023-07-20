@@ -25,8 +25,7 @@ interface OwnState {
     /**1验证手机号  2 换绑手机号 */
     pageType: number;
     data: any;
-
-  }
+}
 
 @connect(({ appState ,realNameState }: ApplicationState) => {
     return ({

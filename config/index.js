@@ -86,6 +86,7 @@ const config = {
         '/pages/real-name/Index': '/realname',
         '/pages/real-name/MobileValid': '/mobilevalid',
         '/pages/real-name/RealNameFinish': '/realnamefinish',
+        '/pages/real-name/IdcardRealName': '/idcardrealname',
         '/pages/account/AccountList': '/accountlist'
       },
     },

@@ -1,27 +1,57 @@
 
-import React, { Component } from 'react';
-import style from './idcardRealName.less';
+import React, { Component, PropsWithChildren } from 'react';
 import { Images } from '../../utils/images';
 import axios from 'axios';
 import Header from '../../components/Header'
 import Toast from '../../components/Toast'
+import * as ApiCommon from "../../services/common";
+import * as Api from "../../services/realname";
 import { getUrlHash, getUrlParam, usernameSecret } from '../../utils/tools';
-import { HttpUrl } from '../../Api/http';
-import Api from '../../Api/api';
+import Taro from '@tarojs/taro';
+import { connect } from "react-redux";
+import { ApplicationState } from 'src/models';
+import './IdcardRealName.less';
 
-class IdcardRealName extends Component {
 
-  state = {
-    name: '',
-    openId: '',
-    img1: '',// 正面
-    img2: '',// 反面
-    IDCards1: { url: '' },// 正面obj
-    IDCards2: { url: '' },// 反面obj
+interface OwnState {
+  [x:string]: any;
+  name: string;
+  openId: string;
+  /**正面 */
+  img1: string;
+  /**反面 */
+  img2: string;
+  /**正面obj */
+  IDCards1: { url: string};
+  /**反面obj */
+  IDCards2: { url: string};
+}
+
+@connect(({ appState ,realNameState }: ApplicationState) => {
+  return ({
+    appState,
+    realNameState
+  })
+})
+
+class IdcardRealName extends Component<PropsWithChildren, OwnState> {
+  constructor(props){
+    super(props);
+    this.state = {
+      name: '',
+      openId: '',
+      img1: '',
+      img2: '',
+      IDCards1: { url: '' },
+      IDCards2: { url: '' },
+    }
   }
+  
+
+ 
 
   componentDidMount() {
-    var name = getUrlParam('name');
+    const name = getUrlParam('name') || "";
     this.setState({
       name
     });
@@ -50,15 +80,16 @@ class IdcardRealName extends Component {
     }
     if (data.contractSign == 0) {
       //去签约
-      this.props.history.push(`/sign?${urlHash}`);
+      Taro.navigateTo({url: `sign?${urlHash}`});
       return;
     }
     if (data.bindCard == 0) {
       //绑卡
-      this.props.history.push(`/addcard?${urlHash}&fromsource=1`)
+      Taro.navigateTo({url:`addcard?${urlHash}&fromsource=1`})
       return;
     }
-    this.props.history.push(`/main?${urlHash}`);
+    // 临时禁用
+    // Taro.navigateTo({url:`main?${urlHash}`});
   };
 
 
@@ -71,7 +102,7 @@ class IdcardRealName extends Component {
     const name = file.name; //文件名
     const reader = new FileReader();
     reader.readAsDataURL(file);
-    reader.onload = (e) => {
+    reader.onload = (e: any) => {
       const src = e.target.result;
       const img = new Image();
       img.src = src;
@@ -158,28 +189,28 @@ class IdcardRealName extends Component {
         },
         timeout: 30000,
       }
-      axios.post(`/filemanager/picupload.jsx`, formdata, config)
-        //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
-        .then(function (response) {
-          Toast.hide();
-          if (response.data.result == 0) {
-            that.setState({
-              [index]: response.data.data.url
-            });
-            if (index == 'img1') {
-              that.setState({
-                IDCards1: response.data.data
-              });
-            } else {
-              that.setState({
-                IDCards2: response.data.data
-              });
-            }
+      // axios.post(`/filemanager/picupload.jsx`, formdata, config)
+      //   //axios.post(`http://preuploadv2.viphrm.com/filemanager/picupload.jsx`, formdata, config)
+      //   .then(function (response) {
+      //     Toast.hide();
+      //     if (response.data.result == 0) {
+      //       that.setState({
+      //         [index]: response.data.data.url
+      //       });
+      //       if (index == 'img1') {
+      //         that.setState({
+      //           IDCards1: response.data.data
+      //         });
+      //       } else {
+      //         that.setState({
+      //           IDCards2: response.data.data
+      //         });
+      //       }
 
-          }
-        }).catch(function () {
-          Toast.hide();
-        });;
+      //     }
+      //   }).catch(function () {
+      //     Toast.hide();
+      //   });;
 
 
     }, function (e) {
@@ -232,7 +263,7 @@ class IdcardRealName extends Component {
     Toast.loading('认证中...');
     Api.idcardRealName(params, {
       success: function (data) {
-        Toast.info('更新实名认证成功');
+        Taro.showToast({title:"更新实名认证成功"})
         that.getPersonStatus();
       },
       info: function (res) {
@@ -250,61 +281,63 @@ class IdcardRealName extends Component {
 
     const { img1, img2, name } = this.state;
     return (
-      <div className={style.container}>
-        {/* <Header title='实名认证' parent={this} goBack={this.close} isShowLine={false} /> */}
-        <div className={style.identityCardWrap}>
-          <div className={style.title}>实名认证</div>
-          <div className={style.identityCard}>
-            <div className={style.identityCardText}>请上传实名用户“<span style={{ color: '#FF9A22' }}>{usernameSecret(name)}</span>”本人身份证照片</div>
-            <div className={style.identityCarddescribeText}>拍照时请确保身份证边框完整、图像清晰、光线均匀</div>
+      <div className="idcard-realname">
+        <div className="container">
+          {/* <Header title='实名认证' parent={this} goBack={this.close} isShowLine={false} /> */}
+          <div className="identityCardWrap">
+            <div className="title">实名认证</div>
+            <div className="identityCard">
+              <div className="identityCardText">请上传实名用户“<span style={{ color: '#FF9A22' }}>{usernameSecret(name)}</span>”本人身份证照片</div>
+              <div className="identityCarddescribeText">拍照时请确保身份证边框完整、图像清晰、光线均匀</div>
 
-            <div className={style.imgIdCard}>
-              <div className={style.imgIdCardView}>
-                <div className={style.imgIdCard1} style={{ position: 'relative' }}>
-                  <input className={style.uploadStyle} type='file' accept='image/*' onClick={(event) => { event.target.value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
-                  <img src={img1 == '' ? Images.idcard1 : img1} />
-                  {img1 != '' && <div onClick={() => this.onDeleteImg(1)}>
-                    <img className={style.deleteupload} src={Images.icon_deleteupload} />
-                  </div>}
+              <div className="imgIdCard">
+                <div className="imgIdCardView">
+                  <div className="imgIdCard1" style={{ position: 'relative' }}>
+                    <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img1')} />
+                    <img src={img1 == '' ? Images.idcard1 : img1} />
+                    {img1 != '' && <div onClick={() => this.onDeleteImg(1)}>
+                      <img className="deleteupload" src={Images.icon_deleteupload} />
+                    </div>}
 
-                </div>
-                <div className={style.imgIdCard2} style={{ position: 'relative' }}>
-                  <input className={style.uploadStyle} type='file' accept='image/*' onClick={(event) => { event.target.value = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
-                  <img src={img2 == '' ? Images.idcard2 : img2} />
-                  {img2 != '' && <div onClick={() => this.onDeleteImg(2)}>
-                    <img className={style.deleteupload} src={Images.icon_deleteupload} />
-                  </div>}
+                  </div>
+                  <div className="imgIdCard2" style={{ position: 'relative' }}>
+                    <input className="uploadStyle" type='file' accept='image/*' onClick={(event) => { (event.target as any).value = null }} onChange={(e) => this.onChangeIdCard(e, 'img2')} />
+                    <img src={img2 == '' ? Images.idcard2 : img2} />
+                    {img2 != '' && <div onClick={() => this.onDeleteImg(2)}>
+                      <img className="deleteupload" src={Images.icon_deleteupload} />
+                    </div>}
 
+                  </div>
                 </div>
-              </div>
-              <div className={style.attentionText}><img src={Images.attention} />注意事项</div>
-              <div className={style.example}>
-                <div className={style.idcardexampleWrap}>
-                  <img src={Images.idcardexample1} />
-                  <span>标准</span>
-                </div>
-                <div className={style.idcardexampleWrap}>
-                  <img src={Images.idcardexample2} />
-                  <span>边框缺失</span>
-                </div>
-                <div className={style.idcardexampleWrap}>
-                  <img src={Images.idcardexample3} />
-                  <span>照片模糊</span>
-                </div>
-                <div className={style.idcardexampleWrap}>
-                  <img src={Images.idcardexample4} />
-                  <span>闪光强烈</span>
+                <div className="attentionText"><img src={Images.attention} />注意事项</div>
+                <div className="example">
+                  <div className="idcardexampleWrap">
+                    <img src={Images.idcardexample1} />
+                    <span>标准</span>
+                  </div>
+                  <div className="idcardexampleWrap">
+                    <img src={Images.idcardexample2} />
+                    <span>边框缺失</span>
+                  </div>
+                  <div className="idcardexampleWrap">
+                    <img src={Images.idcardexample3} />
+                    <span>照片模糊</span>
+                  </div>
+                  <div className="idcardexampleWrap">
+                    <img src={Images.idcardexample4} />
+                    <span>闪光强烈</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className={style.bottom}>
-          <div className={style.bottomDiv}>
-            <div className={style.button} value="确认提交" onClick={this.onSubmit}>确认提交</div>
+          <div className="bottom">
+            <div className="bottomDiv">
+              <div className="button" data-value="确认提交" onClick={this.onSubmit}>确认提交</div>
+            </div>
+            <div className="bottomStyle">实名认证出现问题？<span className="contactCustomer" onClick={this.onCall}>点击联系客服</span></div>
           </div>
-          <div className={style.bottomStyle}>实名认证出现问题？<span className={style.contactCustomer} onClick={this.onCall}>点击联系客服</span></div>
         </div>
       </div>
     );

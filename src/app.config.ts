@@ -8,6 +8,7 @@ export default defineAppConfig({
     'pages/real-name/Index',
     'pages/real-name/MobileValid',
     'pages/real-name/RealNameFinish',
+    'pages/real-name/IdcardRealName',
     'pages/account/AccountList'
   ],
   window: {

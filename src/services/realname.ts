@@ -20,11 +20,18 @@ const login = (params, {success}) => fetchApi({method:"post", url: "/makerApi/pe
 /**
  * 实名认证
  */
-const requestRealName = (params, {success}) => fetchApi({method:"post", url: "/makerApi/users/authenticate", data: params}, {success})
+const requestRealName = (params, {success,info}) => fetchApi({method:"post", url: "/makerApi/users/authenticate", data: params}, {success,info})
+
+
+/**
+ * 实名认证
+ */
+const idcardRealName = (params, {success,info}) => fetchApi({method:"post", url:"/makerApi/users/cert/img", data: params},{success,info})
 
 export {
     requestPersonStatus,
     colorConfig,
     login,
-    requestRealName
+    requestRealName,
+    idcardRealName
 }
