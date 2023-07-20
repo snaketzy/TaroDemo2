@@ -11,8 +11,13 @@ const getCheckCode = (params, {success}) => fetchApi({method:"get", url:`/makerA
  */
 const verifyCode = (params, {success}) => fetchApi({method:"post", url:"/makerApi/system/smsCheck", data: params}, {success})
 
+/**
+ * 获取实名，签约，绑卡的状态
+ */
+const requestPersonStatus = ({success}) => fetchApi({method:"post",url:"/makerApi/person/unionStatus"},{success})
 
 export {
   getCheckCode,
-  verifyCode
+  verifyCode,
+  requestPersonStatus
 }

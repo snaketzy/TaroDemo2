@@ -66,7 +66,7 @@ class IdcardRealName extends Component<PropsWithChildren, OwnState> {
    */
   getPersonStatus = () => {
     var that = this;
-    Api.requestPersonStatus({
+    ApiCommon.requestPersonStatus({
       success: function (data) {
         that.navigateTo(data);
       }

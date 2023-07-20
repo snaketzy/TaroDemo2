@@ -119,7 +119,7 @@ export default class mobileValidPage extends Component<PropsWithChildren, OwnSta
     */
     getPersonStatus = () => {
         var that = this;
-        Api.requestPersonStatus({
+        ApiCommon.requestPersonStatus({
             success: function (data) {
                 localStorage.setItem('companyId', data.companyId);
                 that.navigateTo(data);

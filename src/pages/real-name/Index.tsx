@@ -2,6 +2,7 @@ import React, { Component,PropsWithChildren } from 'react';
 import './Index.less';
 import Head from '../../components/Header'
 import * as Api from "../../services/realname";
+import * as ApiCommon from "../../services/common";
 import { getUrlHash, getUrlParam } from '../../utils/tools';
 import Taro from '@tarojs/taro';
 import { Images } from '../../utils/images';
@@ -278,7 +279,7 @@ export default class RealName extends Component<PropsWithChildren,OwnState> {
      */
     getPersonStatus = () => {
         var that = this;
-        Api.requestPersonStatus({
+        ApiCommon.requestPersonStatus({
             success: function (data) {
                 that.setState({
                     name: data.realName || '',

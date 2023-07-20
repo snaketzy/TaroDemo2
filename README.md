@@ -40,7 +40,9 @@ http://192.168.3.254:10086/#/main?openId=108612369.eyJhbGciOiJIUzI1NiJ9.eyJhcHBp
 # [移植进度]()
 ```
 <Route exact path="/" component={MobileValid} /> 
+// doing
 <Route path="/realname" component={RealName} />
+// done
 <Route path="/sign" component={Sign} />
 <Route path="/contractsuccess" component={SignSuccess} />
 <Route path="/contractsystemsuccess" component={ContractSystemSuccess} />
@@ -56,7 +58,7 @@ http://192.168.3.254:10086/#/main?openId=108612369.eyJhbGciOiJIUzI1NiJ9.eyJhcHBp
 <Route path="/balancedetail" component={BalanceDetail} />
 //done
 <Route path="/main" component={Main} /> 
-// doing
+// done
 <Route path="/realnameFinish" component={RealNameFinish} />
 <Route path="/contractcountlist" component={ContractCountList} />
 <Route path="/changeMobile" component={ChangeMobile} />
@@ -75,6 +77,7 @@ http://192.168.3.254:10086/#/main?openId=108612369.eyJhbGciOiJIUzI1NiJ9.eyJhcHBp
 <Route path="/forgetpwdwithcard" component={ForgetPwdWithCardComponent} />
 <Route path="/selectbindbank" component={SelectBindBank} />
 <Route path="/bindfail" component={BindFail} />
+// doing
 <Route path="/idcardrealname" component={IdcardRealName} />
 //done
 <Route path="/login" component={Login} />

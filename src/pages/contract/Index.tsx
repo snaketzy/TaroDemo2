@@ -1,16 +1,33 @@
 
-import React, { Component } from 'react';
-import style from './index.less';
-import Header from '../../components/Header';
-import Toast from '../../components/Toast';
-import Api from '../../Api/api';
-import { getUrlHash, getUrlAllParam, ScalarHeight } from '../../utils/tools';
-import { SIGN_SUCCESS_PAGE } from "../../utils/constant";
+import React, { Component,PropsWithChildren } from 'react';
+import Taro from '@tarojs/taro';
+import * as Api from "../../services/contract";
+import * as ApiCommon from "../../services/common";
+import { connect } from "react-redux";
+import { ApplicationState } from 'src/models';
+import { getUrlHash, getUrlAllParam } from '../../utils/tools';
+import { SIGN_SUCCESS_PAGE } from "../../common/constants";
 
-export default class Contract extends Component {
 
-    state = {
-        signUrl: ''
+interface OwnState {
+    [x:string]: any;
+    signUrl: string;
+}
+
+@connect(({ appState ,realNameState }: ApplicationState) => {
+    return ({
+      appState,
+      realNameState
+    })
+  })
+
+/**合同签约 */
+export default class Contract extends Component<PropsWithChildren,OwnState> {
+    constructor(props){
+        super(props);
+        this.state = {
+            signUrl: ''
+        }
     }
 
     componentDidMount() {
@@ -22,15 +39,14 @@ export default class Contract extends Component {
      */
     getPersonStatus = () => {
         var that = this;
-        Api.requestPersonStatus({
+        ApiCommon.requestPersonStatus({
             success: function (data) {
-                Toast.hide();
                 if (data.contractSign == 0) {
-                    Toast.loading('生成中...');
+                    Taro.showToast({title:"生成中..."})
                     let successurl = SIGN_SUCCESS_PAGE + 'contractsuccess';
                     Api.getSignUrl({ positionId: data.positionId, cid: data.companyId,returnUrl:successurl}, {
                         success: function (res) {
-                            Toast.hide();
+                            Taro.hideToast();
                             if (res.signURL) {
                                 that.setState({
                                     signUrl: res.signURL
@@ -48,22 +64,19 @@ export default class Contract extends Component {
 
 
                             } else {
-                                Toast.info('暂无合同');
+                                Taro.showToast({title: "暂无合同"})
                             }
 
-                        },
-                        fail: function (error) {
-                            Toast.info('error:' + JSON.stringify(error))
                         }
                     });
                 }
                 else if (data.bindCard == 0) {
                     //绑卡
-                    that.props.history.push(`/addcard?${getUrlHash()}&fromsource=1`)
+                    Taro.navigateTo({ url: `addcard?${getUrlHash()}&fromsource=1`})
                 }
                 else {
                     //主页
-                    that.props.history.push(`/main?${getUrlHash()}`);
+                    Taro.navigateTo({ url: `/main?${getUrlHash()}`});
                 }
             }
         });
